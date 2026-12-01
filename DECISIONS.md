@@ -185,3 +185,4 @@ The owner asked for everything on the website to be controlled from the admin pa
 - Built-in pages without a saved copy (such as FAQs) are created when the Pages list is opened.
 - **Still fixed in code:** basket, checkout and order screens, form error messages, filter, sort and size selector labels, stock messages and badges, delivery wording on product pages, order emails, colours and fonts.
 - Collection page banners show up to three photos of that collection's own products (the category picture while it has none), so new categories need no banner of their own. Information, search and basket pages keep the background picture.
+- About page: five picture-and-text sections laid out like the reference site, with free stock photos (the reference site's photos belong to it). The text describes each stage in general and does not claim the shop owns a factory; a "Photos are for illustration." note is shown. All of it is editable.

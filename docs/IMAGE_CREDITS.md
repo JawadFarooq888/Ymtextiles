@@ -31,3 +31,24 @@ with real product photos before selling those products.
 
 Product photos must be the shop's own photos of the actual items. Images copied from search engines or other
 brands are not used: they are usually copyrighted and would misrepresent what customers receive.
+
+## About page (2026-12-01)
+
+Free [Unsplash License](https://unsplash.com/license) photos of textile production and warehouses, stored in
+Cloudinary under `ym-textiles/about`. **They do not show YM Textiles' own premises or staff.** The page says
+"Photos are for illustration." and the store name is drawn over them by the website, not into the files.
+Replace them with the shop's own photos in Admin → Website content → About page.
+
+| Used for     | Unsplash photo                          | Photographer        |
+| ------------ | --------------------------------------- | ------------------- |
+| banner       | https://unsplash.com/photos/yVRkR4G46sc | EqualStock          |
+| production-1 | https://unsplash.com/photos/FaAI5QmBF50 | Lalit Kumar         |
+| production-2 | https://unsplash.com/photos/uDoezY1cPLY | Lalit Kumar         |
+| cutting-1    | https://unsplash.com/photos/_VKQTeL60mg | Chiara Guercio      |
+| cutting-2    | https://unsplash.com/photos/oshVSMH6JZQ | SIL Group           |
+| stitching-1  | https://unsplash.com/photos/I_niNcbya1Y | Khang Nguyen        |
+| stitching-2  | https://unsplash.com/photos/t26cTnB0V1k | Collab Media        |
+| printing-1   | https://unsplash.com/photos/euOA6oQIfIc | Đồng Phục Hải Triều |
+| printing-2   | https://unsplash.com/photos/adDExqFJC0M | Anthony Roberts     |
+| warehouse-1  | https://unsplash.com/photos/jcav1COVvOc | Jacques Dillies     |
+| warehouse-2  | https://unsplash.com/photos/hgBbLfOWowQ | Petr                |

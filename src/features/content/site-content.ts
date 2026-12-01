@@ -62,11 +62,11 @@ const link = (label: string, value: string, o: Options = {}): LinkField => ({
   hint: o.hint,
   optional: o.optional ?? false,
 });
-const image = (label: string, hint: string): ImageField => ({
+const image = (label: string, hint: string, value = ""): ImageField => ({
   type: "image",
   label,
   hint,
-  default: "",
+  default: value,
 });
 const toggle = (label: string, value = true, hint?: string): ToggleField => ({
   type: "toggle",
@@ -88,6 +88,7 @@ const cards = (label: string, value: CardItem[], hint?: string): CardsField => (
 });
 
 const EMPTY_HIDES = "Leave empty to hide.";
+const PHOTO_HINT = "Replace it with your own photo, or remove it to hide.";
 const AUTO_IMAGE = "Leave empty to use a banner or category picture automatically.";
 
 export const CONTENT_GROUPS = {
@@ -366,6 +367,127 @@ export const CONTENT_GROUPS = {
       mapNote: text("Map note", "The map is provided by Google, which may set cookies.", {
         optional: true,
       }),
+    },
+  },
+  aboutPage: {
+    title: "About page: pictures",
+    description:
+      "The picture sections on the About page. The text above them is in Admin → Pages → About.",
+    fields: {
+      show: toggle("Show the picture sections"),
+      bannerImage: image(
+        "Picture behind the page title",
+        "Remove it to use the same picture as other information pages.",
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151246/ym-textiles/about/about-banner.jpg",
+      ),
+      photoLabel: text("Words written on each photo", "{store}", {
+        optional: true,
+        hint: EMPTY_HIDES,
+      }),
+      button: text("Button under each section", "Contact us", {
+        optional: true,
+        hint: EMPTY_HIDES,
+      }),
+      buttonLink: link("Button link", "/pages/contact"),
+      note: text("Note under the sections", "Photos are for illustration.", {
+        optional: true,
+        hint: "Keep a note like this while the photos are not of your own premises.",
+      }),
+      section1Heading: text("Section 1: heading", "Production", {
+        optional: true,
+        hint: "Leave empty to hide this section.",
+      }),
+      section1Text: area(
+        "Section 1: text",
+        "Good clothing starts with good cloth. Yarn is knitted or woven into fabric, then finished so it is ready to be cut.",
+        { optional: true },
+      ),
+      section1Image1: image(
+        "Section 1: photo 1",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151252/ym-textiles/about/about-production-1.jpg",
+      ),
+      section1Image2: image(
+        "Section 1: photo 2",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151257/ym-textiles/about/about-production-2.jpg",
+      ),
+      section2Heading: text("Section 2: heading", "Fabric and cutting", {
+        optional: true,
+        hint: "Leave empty to hide this section.",
+      }),
+      section2Text: area(
+        "Section 2: text",
+        "Fabric is chosen for the job it has to do, then laid out and cut to pattern so that each size comes out consistent.",
+        { optional: true },
+      ),
+      section2Image1: image(
+        "Section 2: photo 1",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151264/ym-textiles/about/about-cutting-1.jpg",
+      ),
+      section2Image2: image(
+        "Section 2: photo 2",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151267/ym-textiles/about/about-cutting-2.jpg",
+      ),
+      section3Heading: text("Section 3: heading", "Stitching", {
+        optional: true,
+        hint: "Leave empty to hide this section.",
+      }),
+      section3Text: area(
+        "Section 3: text",
+        "The cut pieces are sewn together. Neat, strong seams help a garment keep its shape through wear and washing.",
+        { optional: true },
+      ),
+      section3Image1: image(
+        "Section 3: photo 1",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151272/ym-textiles/about/about-stitching-1.jpg",
+      ),
+      section3Image2: image(
+        "Section 3: photo 2",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151276/ym-textiles/about/about-stitching-2.jpg",
+      ),
+      section4Heading: text("Section 4: heading", "Printing", {
+        optional: true,
+        hint: "Leave empty to hide this section.",
+      }),
+      section4Text: area(
+        "Section 4: text",
+        "Screen printing is a common way to add names, logos and designs to clothing, giving a team a matching look.",
+        { optional: true },
+      ),
+      section4Image1: image(
+        "Section 4: photo 1",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151279/ym-textiles/about/about-printing-1.jpg",
+      ),
+      section4Image2: image(
+        "Section 4: photo 2",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151283/ym-textiles/about/about-printing-2.jpg",
+      ),
+      section5Heading: text("Section 5: heading", "Warehouse and dispatch", {
+        optional: true,
+        hint: "Leave empty to hide this section.",
+      }),
+      section5Text: area(
+        "Section 5: text",
+        "Finished items are stored by style, colour and size, ready to be picked, packed and sent to you.",
+        { optional: true },
+      ),
+      section5Image1: image(
+        "Section 5: photo 1",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151285/ym-textiles/about/about-warehouse-1.jpg",
+      ),
+      section5Image2: image(
+        "Section 5: photo 2",
+        PHOTO_HINT,
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796151287/ym-textiles/about/about-warehouse-2.jpg",
+      ),
     },
   },
   messages: {

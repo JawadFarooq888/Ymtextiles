@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/features/catalog/components/breadcrumbs";
 import { getActiveBanners } from "@/features/catalog/queries";
 import { ContactSection } from "@/features/contact/contact-section";
+import { AboutSections } from "@/features/content/about-sections";
 import { SYSTEM_PAGES } from "@/features/content/defaults";
 import { FaqList, parseFaqs } from "@/features/content/faq";
 import { LiveInfoAfter, LiveInfoBefore } from "@/features/content/pages";
@@ -45,8 +46,11 @@ export default async function ContentPage({ params }: { params: Params }) {
   ]);
   const ctx = { settings, sizeCharts };
   const faqs = slug === "faqs" ? parseFaqs(page.body) : [];
+  const about = slug === "about" ? content.aboutPage : null;
   const image =
-    content.listing.bannerImage || banners.find((b) => b.placement === "HERO" && b.image)?.image;
+    about?.bannerImage ||
+    content.listing.bannerImage ||
+    banners.find((b) => b.placement === "HERO" && b.image)?.image;
 
   const text = (
     <div className="prose-ym rounded-xl bg-white p-6 shadow-sm md:p-10">
@@ -71,6 +75,7 @@ export default async function ContentPage({ params }: { params: Params }) {
         ) : (
           <div className="mx-auto max-w-3xl">{faqs.length ? <FaqList faqs={faqs} /> : text}</div>
         )}
+        {about ? <AboutSections content={about} /> : null}
       </div>
       {slug === "contact" ? null : <HelpCards />}
     </>
