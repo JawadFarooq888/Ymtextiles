@@ -15,6 +15,8 @@ const PAGES = [
   "/search?q=slim",
   "/pages/size-guide",
   "/pages/delivery-returns",
+  "/pages/faqs",
+  "/pages/contact",
   "/basket",
   "/admin/login",
   "/collections/does-not-exist",
@@ -173,15 +175,20 @@ test.describe("desktop, keyboard only", () => {
     await expect(dialog.getByLabel("Postcode")).toHaveAccessibleDescription(/valid UK postcode/);
   });
 
-  test("mega menu opens from its button and closes with Escape", async ({ page }) => {
+  test("shop menu opens from its buttons and closes with Escape", async ({ page }) => {
     await page.goto("/");
-    const toggle = page.getByRole("button", { name: "Show Men sub-categories" });
-    await toggle.focus();
+    const shop = page.getByRole("button", { name: "Show Shop menu" });
+    await shop.focus();
     await page.keyboard.press("Enter");
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(shop).toHaveAttribute("aria-expanded", "true");
+    const men = page.getByRole("button", { name: "Show Men sub-categories" });
+    await men.focus();
+    await page.keyboard.press("Enter");
+    await expect(men).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByRole("link", { name: "Shop all Men" })).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(shop).toHaveAttribute("aria-expanded", "false");
+    await expect(shop).toBeFocused();
   });
 });
 

@@ -16,7 +16,7 @@ export default function ShopError({
 
   return (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <p className="text-xs tracking-[0.3em] text-brand-gold-dark uppercase">
+      <p className="text-xs tracking-[0.3em] text-brand-azure-dark uppercase">
         Something went wrong
       </p>
       <h1 className="mt-3 text-4xl font-semibold">Sorry, this page didn&apos;t load</h1>
@@ -30,13 +30,13 @@ export default function ShopError({
         <button
           type="button"
           onClick={reset}
-          className="inline-flex min-h-12 items-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground"
+          className="inline-flex min-h-12 items-center rounded-lg bg-primary px-8 text-sm font-medium text-primary-foreground"
         >
           Try again
         </button>
         <Link
           href="/pages/contact"
-          className="inline-flex min-h-12 items-center rounded-full border border-primary px-8 text-sm font-medium text-primary"
+          className="inline-flex min-h-12 items-center rounded-lg border border-primary px-8 text-sm font-medium text-primary"
         >
           Contact us on WhatsApp
         </Link>

@@ -101,16 +101,13 @@ function PurchaseActions({
   // Buttons look disabled until a size and colour are chosen, but stay clickable so we can explain why.
   const dimmed = !ready && "opacity-60";
   return (
-    <div className="grid gap-3 pr-14 md:pr-0">
+    <div className="grid gap-3 pr-14 sm:grid-cols-2 md:pr-0">
       <button
         type="button"
         onClick={addToBasket}
         aria-disabled={!ready}
         aria-describedby={prompt ? "purchase-prompt" : undefined}
-        className={cn(
-          "flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium tracking-wide text-primary-foreground uppercase transition hover:bg-primary/90",
-          dimmed,
-        )}
+        className={cn("btn-accent font-sans text-sm font-bold tracking-wide uppercase", dimmed)}
       >
         <ShoppingBagIcon className="size-4" aria-hidden /> Add to basket
       </button>
@@ -120,7 +117,7 @@ function PurchaseActions({
         aria-disabled={!ready || pending}
         aria-describedby={prompt ? "purchase-prompt" : undefined}
         className={cn(
-          "flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#1f7a4d] bg-white px-6 text-sm font-medium tracking-wide text-[#14593a] uppercase transition hover:bg-[#effaf3]",
+          "flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-[#1f7a4d] bg-white px-6 text-sm font-medium tracking-wide text-[#14593a] uppercase transition hover:bg-[#effaf3]",
           dimmed,
         )}
       >
@@ -132,7 +129,11 @@ function PurchaseActions({
         Order on WhatsApp
       </button>
       {prompt ? (
-        <p id="purchase-prompt" role="alert" className="text-sm font-medium text-brand-sale">
+        <p
+          id="purchase-prompt"
+          role="alert"
+          className="text-sm font-medium text-brand-sale sm:col-span-2"
+        >
           {prompt}
         </p>
       ) : null}

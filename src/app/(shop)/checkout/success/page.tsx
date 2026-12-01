@@ -98,7 +98,7 @@ export default async function CheckoutSuccessPage({
       <div className="mt-8 text-center">
         <Link
           href="/"
-          className="inline-flex min-h-12 items-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground"
+          className="inline-flex min-h-12 items-center rounded-lg bg-primary px-8 text-sm font-medium text-primary-foreground"
         >
           Continue shopping
         </Link>

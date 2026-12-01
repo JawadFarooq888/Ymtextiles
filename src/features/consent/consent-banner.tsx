@@ -43,14 +43,14 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => decide("rejected")}
-          className="min-h-11 rounded-full border border-primary px-6 text-sm font-medium text-primary hover:bg-secondary"
+          className="min-h-11 rounded-lg border border-primary px-6 text-sm font-medium text-primary hover:bg-secondary"
         >
           Reject analytics
         </button>
         <button
           type="button"
           onClick={() => decide("accepted")}
-          className="min-h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          className="min-h-11 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90"
         >
           Accept analytics
         </button>

@@ -65,14 +65,14 @@ export function BasketLine({
           <div
             role="group"
             aria-label={`Quantity of ${line.name}`}
-            className="inline-flex items-center rounded-full border border-input"
+            className="inline-flex items-center rounded-lg border border-input"
           >
             <button
               type="button"
               aria-label="Decrease quantity"
               disabled={line.quantity <= 1}
               onClick={() => setQuantity(line.variantId, line.quantity - 1)}
-              className="flex size-9 items-center justify-center rounded-full disabled:opacity-40"
+              className="flex size-9 items-center justify-center rounded-lg disabled:opacity-40"
             >
               <MinusIcon className="size-3.5" />
             </button>
@@ -82,7 +82,7 @@ export function BasketLine({
               aria-label="Increase quantity"
               disabled={line.quantity >= line.maxQuantity}
               onClick={() => setQuantity(line.variantId, line.quantity + 1)}
-              className="flex size-9 items-center justify-center rounded-full disabled:opacity-40"
+              className="flex size-9 items-center justify-center rounded-lg disabled:opacity-40"
             >
               <PlusIcon className="size-3.5" />
             </button>
@@ -91,7 +91,7 @@ export function BasketLine({
             type="button"
             onClick={() => remove(line.variantId)}
             aria-label={`Remove ${line.name} from basket`}
-            className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-brand-sale"
+            className="flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-brand-sale"
           >
             <Trash2Icon className="size-4" />
           </button>

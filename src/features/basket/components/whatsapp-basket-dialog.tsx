@@ -74,7 +74,7 @@ export function WhatsAppBasketDialog({
         <button
           type="button"
           disabled={disabled}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#1f7a4d] bg-white px-6 text-sm font-medium tracking-wide text-[#14593a] uppercase hover:bg-[#effaf3] disabled:opacity-50"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-[#1f7a4d] bg-white px-6 text-sm font-medium tracking-wide text-[#14593a] uppercase hover:bg-[#effaf3] disabled:opacity-50"
         >
           <MessageCircleIcon className="size-4" aria-hidden /> Order whole basket on WhatsApp
         </button>
@@ -128,7 +128,7 @@ export function WhatsAppBasketDialog({
           <button
             type="submit"
             disabled={pending}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f9d55] px-6 text-sm font-medium tracking-wide text-white uppercase hover:bg-[#178347] disabled:opacity-60"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#1f9d55] px-6 text-sm font-medium tracking-wide text-white uppercase hover:bg-[#178347] disabled:opacity-60"
           >
             {pending ? (
               <Loader2Icon className="size-4 animate-spin" aria-hidden />

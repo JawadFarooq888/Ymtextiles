@@ -1,74 +1,86 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CatalogProduct } from "@/features/catalog/types";
+import type { CatalogProduct, NavCategory } from "@/features/catalog/types";
 import { Price } from "@/features/catalog/components/price";
 import { ImagePlaceholder } from "@/features/catalog/components/image-placeholder";
+import { getCategoryTree } from "@/features/catalog/queries";
 import { cloudinaryUrl } from "@/lib/image";
 import { percentOff } from "@/lib/money";
 
 export function ProductCard({
   product,
+  categoryName,
   priority = false,
 }: {
   product: CatalogProduct;
+  categoryName?: string;
   priority?: boolean;
 }) {
   const [first, second] = product.images;
   const onSale = product.salePrice !== null;
 
   return (
-    <article className="group relative">
+    <article className="group relative h-full">
       <Link
         href={`/products/${product.slug}`}
-        className="block rounded-2xl focus-visible:outline-2"
+        className="flex h-full flex-col rounded-xl text-center focus-visible:outline-2"
       >
-        <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-secondary">
-          {first ? (
-            <>
-              <Image
-                src={cloudinaryUrl(first.url, 600)}
-                alt=""
-                fill
-                priority={priority}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                className="object-cover transition duration-500 group-hover:scale-[1.03]"
-              />
-              {second ? (
+        <div className="rounded-xl bg-white p-2 shadow-sm transition group-hover:shadow-lg">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-secondary">
+            {first ? (
+              <>
                 <Image
-                  src={cloudinaryUrl(second.url, 600)}
+                  src={cloudinaryUrl(first.url, 600)}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                  className="object-cover opacity-0 transition duration-500 group-hover:opacity-100"
+                  priority={priority}
+                  sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
+                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
+                {second ? (
+                  <Image
+                    src={cloudinaryUrl(second.url, 600)}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
+                    className="object-cover opacity-0 transition duration-500 group-hover:opacity-100"
+                  />
+                ) : null}
+              </>
+            ) : (
+              <ImagePlaceholder decorative />
+            )}
+            <div aria-hidden className="absolute top-2 left-2 flex flex-col items-start gap-1">
+              {onSale ? (
+                <span className="rounded-full bg-brand-sale px-2 py-0.5 font-sans text-[11px] font-bold text-white">
+                  -{percentOff(product.basePrice, product.salePrice!)}%
+                </span>
               ) : null}
-            </>
-          ) : (
-            <ImagePlaceholder decorative />
-          )}
-          <div aria-hidden className="absolute top-2 left-2 flex flex-col items-start gap-1">
-            {onSale ? (
-              <span className="rounded-full bg-brand-sale px-2 py-0.5 text-[11px] font-medium text-white">
-                -{percentOff(product.basePrice, product.salePrice!)}%
-              </span>
-            ) : null}
-            {product.isNew ? (
-              <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-medium text-primary-foreground">
-                New
+              {product.isNew ? (
+                <span className="rounded-full bg-primary px-2 py-0.5 font-sans text-[11px] font-bold text-primary-foreground">
+                  New
+                </span>
+              ) : null}
+            </div>
+            {!product.inStock ? (
+              <span className="absolute inset-x-2 bottom-2 rounded-lg bg-white/95 py-1 text-xs font-bold text-brand-ink">
+                Sold out
               </span>
             ) : null}
           </div>
-          {!product.inStock ? (
-            <span className="absolute inset-x-2 bottom-2 rounded-full bg-background/90 py-1 text-center text-xs font-medium text-brand-ink">
-              Sold out
-            </span>
-          ) : null}
         </div>
-        <div className="mt-3 grid gap-1 px-1">
-          <h3 className="line-clamp-2 font-sans text-sm leading-snug font-normal text-brand-ink">
+        <div className="flex flex-1 flex-col items-center gap-1 px-1 pt-3">
+          {categoryName ? (
+            <p aria-hidden className="text-xs tracking-wide text-muted-foreground uppercase">
+              {categoryName}
+            </p>
+          ) : null}
+          <h3 className="line-clamp-2 font-serif text-base leading-snug text-brand-ink group-hover:text-primary">
             {product.name}
           </h3>
-          <Price basePrice={product.basePrice} salePrice={product.salePrice} />
+          <div className="[&>p]:justify-center">
+            <Price basePrice={product.basePrice} salePrice={product.salePrice} />
+          </div>
           {onSale || product.isNew ? (
             <span className="sr-only">
               {[
@@ -79,24 +91,37 @@ export function ProductCard({
                 .join(", ")}
             </span>
           ) : null}
+          {/* Looks like a button; the whole card is the link. */}
+          <span aria-hidden className="mt-auto pt-2">
+            <span className="btn-accent min-h-10 px-5 text-sm">View options</span>
+          </span>
         </div>
       </Link>
     </article>
   );
 }
 
-export function ProductGrid({
+function categoryNames(nodes: NavCategory[]): [string, string][] {
+  return nodes.flatMap((n) => [[n.id, n.name] as [string, string], ...categoryNames(n.children)]);
+}
+
+export async function ProductGrid({
   products,
   priorityCount = 0,
 }: {
   products: CatalogProduct[];
   priorityCount?: number;
 }) {
+  const names = new Map(categoryNames(await getCategoryTree()));
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
       {products.map((p, i) => (
         <li key={p.id}>
-          <ProductCard product={p} priority={i < priorityCount} />
+          <ProductCard
+            product={p}
+            categoryName={names.get(p.categoryId)}
+            priority={i < priorityCount}
+          />
         </li>
       ))}
     </ul>

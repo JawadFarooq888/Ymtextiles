@@ -65,7 +65,7 @@ export function BasketView({
         <p className="font-heading text-3xl text-brand-ink">Your basket is empty</p>
         <Link
           href="/collections/new-in"
-          className="mt-6 inline-flex min-h-12 items-center rounded-full bg-primary px-8 text-sm text-primary-foreground"
+          className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-primary px-8 text-sm text-primary-foreground"
         >
           Shop new arrivals
         </Link>

@@ -15,13 +15,13 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "radial-gradient(circle at 30% 20%, #2c6a57, #1f4d3f 55%, #16332a)",
-        color: "#fbf8f2",
+        background: "radial-gradient(circle at 30% 20%, #0a7fe0, #055cb4 55%, #0b1b33)",
+        color: "#fbfcfe",
         fontFamily: "serif",
       }}
     >
       <div style={{ fontSize: 96, letterSpacing: 24 }}>YM TEXTILES</div>
-      <div style={{ marginTop: 24, fontSize: 36, color: "#f2eadb" }}>
+      <div style={{ marginTop: 24, fontSize: 36, color: "#e3ecf9" }}>
         Jeans for men, women and kids
       </div>
       <div
@@ -29,8 +29,8 @@ export default function OpenGraphImage() {
           marginTop: 48,
           padding: "14px 40px",
           borderRadius: 999,
-          background: "#b8862e",
-          color: "#16332a",
+          background: "#3bc2f2",
+          color: "#0b1b33",
           fontSize: 28,
         }}
       >

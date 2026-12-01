@@ -50,7 +50,7 @@ export function SortSelect({ filters }: { filters: Filters }) {
         value={filters.sort}
         onChange={(e) => go({ sort: e.target.value as SortKey })}
         aria-label="Sort products"
-        className="h-11 rounded-full border border-input bg-background px-4 text-sm"
+        className="h-11 rounded-lg border border-transparent bg-transparent px-2 text-sm hover:border-input"
       >
         {Object.entries(SORTS).map(([value, label]) => (
           <option key={value} value={value}>
@@ -70,7 +70,7 @@ function FilterPanel({ filters, facets }: { filters: Filters; facets: FacetOptio
 
   const chip = (selected: boolean) =>
     cn(
-      "flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm transition-colors",
+      "flex min-h-10 items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
       selected
         ? "border-primary bg-primary text-primary-foreground"
         : "bg-background hover:border-primary",
@@ -196,7 +196,7 @@ function FilterPanel({ filters, facets }: { filters: Filters; facets: FacetOptio
                 className="h-10 w-20 rounded-lg border border-input bg-background px-2 text-sm"
               />
             </label>
-            <Button type="submit" variant="outline" className="h-10 rounded-full">
+            <Button type="submit" variant="outline" className="h-10 rounded-lg">
               Apply
             </Button>
           </form>
@@ -256,15 +256,7 @@ function FilterGroup({ title, children }: { title: string; children: React.React
   );
 }
 
-export function DesktopFilters(props: { filters: Filters; facets: FacetOptions }) {
-  return (
-    <aside className="hidden lg:block" aria-label="Filters">
-      <FilterPanel {...props} />
-    </aside>
-  );
-}
-
-export function MobileFilters({
+export function FilterDrawer({
   filters,
   facets,
   total,
@@ -277,11 +269,11 @@ export function MobileFilters({
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" className="h-11 rounded-full lg:hidden">
+        <Button variant="outline" className="h-11 rounded-lg bg-white">
           <SlidersHorizontalIcon /> Filters{count ? ` (${count})` : ""}
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[88vw] max-w-sm overflow-y-auto bg-background">
+      <SheetContent side="left" className="w-[88vw] max-w-sm overflow-y-auto bg-white px-4">
         <SheetHeader className="px-0">
           <SheetTitle className="font-heading text-2xl">Filters</SheetTitle>
           <SheetDescription>{total} product(s)</SheetDescription>

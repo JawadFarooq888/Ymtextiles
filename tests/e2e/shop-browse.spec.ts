@@ -26,9 +26,11 @@ for (const viewport of [
       // Navigate to a category via the menu
       if (viewport.name === "mobile") {
         await page.getByRole("button", { name: "Open menu" }).click();
+        await page.getByRole("dialog").getByText("Shop", { exact: true }).click();
         await page.getByRole("dialog").getByText("Women", { exact: true }).click();
         await page.getByRole("dialog").getByRole("link", { name: "Shop all Women" }).click();
       } else {
+        await page.getByRole("button", { name: "Show Shop menu" }).click();
         await page
           .getByRole("navigation", { name: "Main" })
           .getByRole("link", { name: "Women", exact: true })
@@ -38,10 +40,10 @@ for (const viewport of [
       await expect(page.getByRole("heading", { name: "Women", level: 1 })).toBeVisible();
 
       // Filter by fit; the URL keeps the filter so it can be shared
-      if (viewport.name === "mobile") await page.getByRole("button", { name: /^Filters/ }).click();
+      await page.getByRole("button", { name: /^Filters/ }).click();
       await page.getByRole("button", { name: "Wide leg", exact: true }).click();
       await expect(page).toHaveURL(/fit=Wide/);
-      if (viewport.name === "mobile") await page.keyboard.press("Escape");
+      await page.keyboard.press("Escape");
       const cards = page.getByRole("article");
       await expect(cards).toHaveCount(1);
       if (SHOTS)

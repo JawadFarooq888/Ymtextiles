@@ -72,10 +72,30 @@ Our story, who we are and how we choose our denim: **[TO BE REVIEWED BY OWNER]**
 Opening hours for replies: **[TO BE REVIEWED BY OWNER]**`,
   },
   {
+    slug: "faqs",
+    title: "FAQs",
+    metaDescription: "Answers about sizing, ordering, delivery and returns.",
+    sortOrder: 5,
+    body: `## How do I choose my size?
+Our jeans are sized by **waist** and **length** in inches, for example **W32 L30**. See the [size guide](/pages/size-guide) or the size chart on each product.
+
+## Can I order on WhatsApp?
+Yes. Choose a wash and size on a product page, then press **Order on WhatsApp**. Your order is confirmed when we reply to confirm availability and payment.
+
+## How do I pay on the website?
+Add your jeans to the basket and go to checkout. Card payments are processed by Stripe; we do not see or store your full card details.
+
+## What does delivery cost?
+Current delivery options and prices are on the [Delivery & Returns](/pages/delivery-returns) page.
+
+## Can I return my order?
+Yes. The time limit and how to start a return are on the [Delivery & Returns](/pages/delivery-returns) page.`,
+  },
+  {
     slug: "privacy-policy",
     title: "Privacy Policy",
     metaDescription: "How YM Textiles collects and uses your personal data.",
-    sortOrder: 5,
+    sortOrder: 6,
     body: `${REVIEW} This is placeholder text and must be reviewed before the site goes live.
 
 ## What we collect
@@ -100,7 +120,7 @@ Data controller name, address, contact and retention periods: ${REVIEW}`,
     slug: "terms",
     title: "Terms & Conditions",
     metaDescription: "The terms that apply when you buy from YM Textiles.",
-    sortOrder: 6,
+    sortOrder: 7,
     body: `${REVIEW} This is placeholder text and must be reviewed before the site goes live.
 
 ## Prices
@@ -121,7 +141,7 @@ Business name, address and company details: ${REVIEW}`,
     slug: "cookie-policy",
     title: "Cookie Policy",
     metaDescription: "How YM Textiles uses cookies.",
-    sortOrder: 7,
+    sortOrder: 8,
     body: `${REVIEW} This is placeholder text and must be reviewed before the site goes live.
 
 ## Essential

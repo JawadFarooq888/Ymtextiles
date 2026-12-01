@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SearchIcon } from "lucide-react";
+import { PageBanner } from "@/features/layout/page-banner";
 import { ProductGrid } from "@/features/catalog/components/product-card";
 import { getCatalogIndex, searchProductIds } from "@/features/catalog/queries";
 
@@ -22,9 +23,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10">
-      <h1 className="text-4xl font-semibold">Search</h1>
-      <form role="search" action="/search" className="mt-6 flex max-w-xl gap-2">
+    <div className="mx-auto max-w-6xl px-4 py-6">
+      <PageBanner title="Search" eyebrow="Shop" />
+      <form role="search" action="/search" className="mx-auto mt-8 flex max-w-xl gap-2">
         <label htmlFor="search-q" className="sr-only">
           Search products
         </label>
@@ -35,11 +36,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           defaultValue={q}
           autoFocus={!q}
           placeholder="Try skinny, black, high rise..."
-          className="h-12 flex-1 rounded-full border border-input bg-background px-5 text-base"
+          className="h-12 min-w-0 flex-1 rounded-lg border border-input bg-white px-5 text-base"
         />
         <button
           type="submit"
-          className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground"
+          className="flex h-12 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground"
         >
           <SearchIcon className="size-4" aria-hidden /> Search
         </button>

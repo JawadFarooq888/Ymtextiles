@@ -35,11 +35,11 @@ export interface EmailOrder {
 }
 
 const colours = {
-  green: "#1F4D3F",
-  ivory: "#FBF8F2",
-  ink: "#16332A",
-  body: "#4A5651",
-  sand: "#F2EADB",
+  green: "#046BD2",
+  ivory: "#FBFCFE",
+  ink: "#1E293B",
+  body: "#334155",
+  sand: "#F0F2F8",
 };
 
 const styles = {

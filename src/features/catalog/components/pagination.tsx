@@ -19,7 +19,7 @@ export function Pagination({
     (p) => p === 1 || p === pageCount || Math.abs(p - page) <= 1,
   );
 
-  const item = "flex size-11 items-center justify-center rounded-full text-sm";
+  const item = "flex size-11 items-center justify-center rounded-lg text-sm";
   return (
     <nav aria-label="Pagination" className="mt-12 flex items-center justify-center gap-1">
       {page > 1 ? (

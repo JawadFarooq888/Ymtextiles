@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronDownIcon } from "lucide-react";
 import { Breadcrumbs } from "@/features/catalog/components/breadcrumbs";
 import { ProductGrid } from "@/features/catalog/components/product-card";
 import { getCatalogIndex, getProductBySlug } from "@/features/catalog/queries";
 import { ProductPurchase } from "@/features/product/components/product-purchase";
+import { ProductMeta } from "@/features/product/components/product-meta";
+import { ProductTabs, type ProductTab } from "@/features/product/components/product-tabs";
 import { SetFloatingWhatsAppMessage } from "@/features/whatsapp/floating-whatsapp";
 import { getSiteUrl } from "@/lib/site";
 import { parseSizeChart } from "@/features/size-charts/chart";
@@ -81,8 +82,66 @@ export default async function ProductPage({ params }: { params: Params }) {
     .filter(Boolean)
     .join(" · ");
 
+  const tabs: ProductTab[] = [
+    ...(product.description
+      ? [
+          {
+            id: "description",
+            label: "Description",
+            content: <p className="whitespace-pre-line">{product.description}</p>,
+          },
+        ]
+      : []),
+    {
+      id: "details",
+      label: "Fit, fabric and care",
+      content: (
+        <>
+          <ul className="grid list-disc gap-1 pl-5">
+            {product.fit ? <li>Fit: {product.fit}</li> : null}
+            {product.rise ? <li>Rise: {product.rise}</li> : null}
+            {product.stretch ? <li>Stretch: {product.stretch}</li> : null}
+            {product.fabric ? <li>Fabric: {product.fabric}</li> : null}
+            <li>SKU: {product.sku}</li>
+          </ul>
+          {product.careDetails ? (
+            <p className="mt-4 whitespace-pre-line">{product.careDetails}</p>
+          ) : null}
+        </>
+      ),
+    },
+    {
+      id: "delivery",
+      label: "Delivery and returns",
+      content: (
+        <>
+          <ul className="grid list-disc gap-1 pl-5">
+            <li>
+              UK standard delivery: {formatPence(settings.standardDeliveryFee)}
+              {settings.freeDeliveryThreshold > 0
+                ? `, free on orders over ${formatPence(settings.freeDeliveryThreshold)}`
+                : ""}
+            </li>
+            <li>UK express delivery: {formatPence(settings.expressDeliveryFee)}</li>
+            {settings.dispatchInfo ? <li>{settings.dispatchInfo}</li> : null}
+            <li>
+              You have {settings.returnsDays} days from delivery to cancel and return your order (UK
+              Consumer Contracts Regulations).
+            </li>
+          </ul>
+          <Link
+            href="/pages/delivery-returns"
+            className="mt-4 inline-block text-primary underline underline-offset-4"
+          >
+            Delivery and returns details
+          </Link>
+        </>
+      ),
+    },
+  ];
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
+    <div className="mx-auto max-w-6xl px-4 py-6">
       <JsonLd
         data={productJsonLd({
           name: product.name,
@@ -123,10 +182,8 @@ export default async function ProductPage({ params }: { params: Params }) {
         lowStockThreshold={settings.lowStockThreshold}
         header={
           <>
-            <p className="text-xs tracking-[0.2em] text-brand-gold-dark uppercase">{eyebrow}</p>
-            <h1 className="mt-2 text-3xl leading-tight font-semibold md:text-4xl">
-              {product.name}
-            </h1>
+            <p className="eyebrow">{eyebrow}</p>
+            <h1 className="mt-2 text-3xl leading-tight font-bold md:text-4xl">{product.name}</h1>
           </>
         }
         sizeChartTrigger={
@@ -146,77 +203,29 @@ export default async function ProductPage({ params }: { params: Params }) {
           )
         }
       >
-        <div className="divide-y border-y">
-          {product.description ? (
-            <Accordion title="Description" defaultOpen>
-              <p className="whitespace-pre-line">{product.description}</p>
-            </Accordion>
-          ) : null}
-          <Accordion title="Fit, fabric and care">
-            <ul className="grid gap-1">
-              {product.fit ? <li>Fit: {product.fit}</li> : null}
-              {product.rise ? <li>Rise: {product.rise}</li> : null}
-              {product.stretch ? <li>Stretch: {product.stretch}</li> : null}
-              {product.fabric ? <li>Fabric: {product.fabric}</li> : null}
-              <li>SKU: {product.sku}</li>
-            </ul>
-            {product.careDetails ? (
-              <p className="mt-3 whitespace-pre-line">{product.careDetails}</p>
-            ) : null}
-          </Accordion>
-          <Accordion title="Delivery and returns">
-            <ul className="grid gap-1">
-              <li>
-                UK standard delivery: {formatPence(settings.standardDeliveryFee)}
-                {settings.freeDeliveryThreshold > 0
-                  ? `, free on orders over ${formatPence(settings.freeDeliveryThreshold)}`
-                  : ""}
-              </li>
-              <li>UK express delivery: {formatPence(settings.expressDeliveryFee)}</li>
-              {settings.dispatchInfo ? <li>{settings.dispatchInfo}</li> : null}
-              <li>
-                You have {settings.returnsDays} days from delivery to cancel and return your order
-                (UK Consumer Contracts Regulations).
-              </li>
-            </ul>
-            <Link
-              href="/pages/delivery-returns"
-              className="mt-3 inline-block text-primary underline underline-offset-4"
-            >
-              Delivery and returns details
-            </Link>
-          </Accordion>
-        </div>
+        <ProductMeta
+          name={product.name}
+          url={`${getSiteUrl()}/products/${product.slug}`}
+          categories={[
+            product.category,
+            ...(product.category.parent ? [product.category.parent] : []),
+          ]}
+          tags={product.tags}
+        />
       </ProductPurchase>
 
+      <div className="mt-16">
+        <ProductTabs tabs={tabs} />
+      </div>
+
       {related.length ? (
-        <section className="mt-20" aria-labelledby="related">
-          <h2 id="related" className="mb-6 text-3xl font-semibold">
-            You may also like
+        <section className="mt-16" aria-labelledby="related">
+          <h2 id="related" className="mb-6 text-2xl font-bold">
+            Related products
           </h2>
           <ProductGrid products={related} />
         </section>
       ) : null}
     </div>
-  );
-}
-
-function Accordion({
-  title,
-  defaultOpen,
-  children,
-}: {
-  title: string;
-  defaultOpen?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <details className="group" open={defaultOpen}>
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-medium text-brand-ink">
-        {title}
-        <ChevronDownIcon className="size-4 transition group-open:rotate-180" aria-hidden />
-      </summary>
-      <div className="pb-5 text-sm leading-relaxed">{children}</div>
-    </details>
   );
 }

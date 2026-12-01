@@ -51,3 +51,9 @@ export const phoneSchema = z
     }
     return phone;
   });
+
+/** WhatsApp digits to a readable number, e.g. "447123456789" -> "+44 7123 456789". */
+export function formatPhone(digits: string): string {
+  const uk = /^44(\d{4})(\d{6})$/.exec(digits);
+  return uk ? `+44 ${uk[1]} ${uk[2]}` : `+${digits}`;
+}

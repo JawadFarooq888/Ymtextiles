@@ -143,14 +143,14 @@ export function VariantSelector({
         <div
           role="group"
           aria-labelledby="qty-label"
-          className="inline-flex items-center rounded-full border border-input bg-background"
+          className="inline-flex items-center rounded-lg border border-input bg-background"
         >
           <button
             type="button"
             aria-label="Decrease quantity"
             disabled={quantity <= 1}
             onClick={() => onQuantityChange(quantity - 1)}
-            className="flex size-11 items-center justify-center rounded-full disabled:opacity-40"
+            className="flex size-11 items-center justify-center rounded-lg disabled:opacity-40"
           >
             <MinusIcon className="size-4" />
           </button>
@@ -162,7 +162,7 @@ export function VariantSelector({
             aria-label="Increase quantity"
             disabled={quantity >= maxQuantity}
             onClick={() => onQuantityChange(quantity + 1)}
-            className="flex size-11 items-center justify-center rounded-full disabled:opacity-40"
+            className="flex size-11 items-center justify-center rounded-lg disabled:opacity-40"
           >
             <PlusIcon className="size-4" />
           </button>
@@ -209,7 +209,7 @@ function OptionGroup({
             disabled={!o.available}
             onClick={o.onClick}
             className={cn(
-              "flex min-h-11 min-w-14 flex-col items-center justify-center rounded-full border px-4 text-sm transition",
+              "flex min-h-11 min-w-14 flex-col items-center justify-center rounded-lg border px-4 text-sm transition",
               o.selected
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-input bg-background hover:border-primary",

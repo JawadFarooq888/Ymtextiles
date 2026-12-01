@@ -73,7 +73,7 @@ export function BasketDrawer({ freeDeliveryThreshold }: { freeDeliveryThreshold:
               <Link
                 href="/basket"
                 onClick={close}
-                className="flex min-h-12 items-center justify-center rounded-full bg-primary text-sm font-medium tracking-wide text-primary-foreground uppercase"
+                className="flex min-h-12 items-center justify-center rounded-lg bg-primary text-sm font-medium tracking-wide text-primary-foreground uppercase"
               >
                 View basket and checkout
               </Link>
@@ -85,7 +85,7 @@ export function BasketDrawer({ freeDeliveryThreshold }: { freeDeliveryThreshold:
             <Link
               href="/collections/new-in"
               onClick={close}
-              className="flex min-h-11 items-center rounded-full bg-primary px-6 text-sm text-primary-foreground"
+              className="flex min-h-11 items-center rounded-lg bg-primary px-6 text-sm text-primary-foreground"
             >
               Shop new arrivals
             </Link>

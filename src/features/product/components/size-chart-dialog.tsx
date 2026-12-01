@@ -33,7 +33,7 @@ export function SizeChartTable({
       <div
         role="radiogroup"
         aria-label="Units"
-        className="inline-flex justify-self-start rounded-full border p-1"
+        className="inline-flex justify-self-start rounded-lg border p-1"
       >
         {(["in", "cm"] as const).map((u) => (
           <button
@@ -43,7 +43,7 @@ export function SizeChartTable({
             aria-checked={unit === u}
             onClick={() => setUnit(u)}
             className={cn(
-              "min-h-11 rounded-full px-4 text-sm",
+              "min-h-11 rounded-lg px-4 text-sm",
               unit === u ? "bg-primary text-primary-foreground" : "text-brand-body",
             )}
           >

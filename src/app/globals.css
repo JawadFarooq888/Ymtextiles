@@ -7,13 +7,16 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-jost);
-  --font-heading: var(--font-cormorant);
-  --color-brand-green: var(--brand-green);
-  --color-brand-ivory: var(--brand-ivory);
-  --color-brand-sand: var(--brand-sand);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-gold-dark: var(--brand-gold-dark);
+  --font-sans: var(--font-mulish), system-ui, sans-serif;
+  --font-serif: "Times New Roman", Tinos, "Liberation Serif", Times, serif;
+  --font-heading: var(--font-philosopher), var(--font-serif);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-deep: var(--brand-blue-deep);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-mist: var(--brand-mist);
+  --color-brand-azure: var(--brand-azure);
+  --color-brand-azure-dark: var(--brand-azure-dark);
   --color-brand-ink: var(--brand-ink);
   --color-brand-body: var(--brand-body);
   --color-brand-sale: var(--brand-sale);
@@ -55,50 +58,55 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * Blue and cyan storefront palette (see DECISIONS.md, "Storefront redesign").
+ * Cyan (--brand-azure) is a fill colour: text on it is navy, never white, so it
+ * stays readable. Use --brand-azure-dark for cyan-toned text on light backgrounds.
+ */
 :root {
-  /* YM Textiles brand palette (see DECISIONS.md) */
-  --brand-green: #1f4d3f;
-  --brand-ivory: #fbf8f2;
-  --brand-sand: #f2eadb;
-  --brand-gold: #b8862e;
-  /* Darker gold for small text: passes WCAG AA (about 5:1) on ivory */
-  --brand-gold-dark: #8a6421;
-  --brand-ink: #16332a;
-  --brand-body: #4a5651;
-  --brand-sale: #a3412f;
+  --brand-blue: #046bd2;
+  --brand-blue-deep: #055cb4;
+  --brand-azure: #3bc2f2;
+  --brand-azure-dark: #0670a8;
+  --brand-navy: #0b1b33;
+  --brand-paper: #fbfcfe;
+  --brand-mist: #f0f2f8;
+  --brand-ink: #1e293b;
+  --brand-body: #334155;
+  --brand-sale: #bd2130;
 
-  --background: var(--brand-ivory);
+  --background: var(--brand-paper);
   --foreground: var(--brand-ink);
   --card: #ffffff;
   --card-foreground: var(--brand-ink);
   --popover: #ffffff;
   --popover-foreground: var(--brand-ink);
-  --primary: var(--brand-green);
-  --primary-foreground: var(--brand-ivory);
-  --secondary: var(--brand-sand);
+  --primary: var(--brand-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-mist);
   --secondary-foreground: var(--brand-ink);
-  --muted: var(--brand-sand);
-  --muted-foreground: var(--brand-body);
-  --accent: var(--brand-sand);
+  --muted: var(--brand-mist);
+  --muted-foreground: #4b5871;
+  --accent: var(--brand-mist);
   --accent-foreground: var(--brand-ink);
   --destructive: var(--brand-sale);
-  --border: #e4dccb;
-  --input: #d9cfbb;
-  --ring: var(--brand-gold);
-  --chart-1: var(--brand-green);
-  --chart-2: var(--brand-gold);
-  --chart-3: #6b8f7f;
-  --chart-4: #d8b878;
+  --border: #dfe3ec;
+  --input: #cfd6e4;
+  --ring: var(--brand-blue);
+  --chart-1: var(--brand-blue);
+  --chart-2: var(--brand-azure);
+  --chart-3: #5b6b8c;
+  --chart-4: #9bd9f5;
   --chart-5: var(--brand-sale);
-  --radius: 1rem;
+  --radius: 0.625rem;
   --sidebar: #ffffff;
   --sidebar-foreground: var(--brand-ink);
-  --sidebar-primary: var(--brand-green);
-  --sidebar-primary-foreground: var(--brand-ivory);
-  --sidebar-accent: var(--brand-sand);
+  --sidebar-primary: var(--brand-blue);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--brand-mist);
   --sidebar-accent-foreground: var(--brand-ink);
-  --sidebar-border: #e4dccb;
-  --sidebar-ring: var(--brand-gold);
+  --sidebar-border: #dfe3ec;
+  --sidebar-ring: var(--brand-blue);
 }
 
 @layer base {
@@ -116,6 +124,43 @@
   h3,
   h4 {
     @apply font-heading text-brand-ink;
+  }
+}
+
+/* Storefront building blocks shared by several pages. */
+@layer components {
+  .btn-accent,
+  .btn-solid {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding-inline: 1.75rem;
+    transition: background-color 0.2s;
+  }
+  .btn-accent {
+    background: var(--brand-azure);
+    color: var(--brand-navy);
+  }
+  .btn-accent:hover {
+    background: #6bd2f7;
+  }
+  .btn-solid {
+    background: var(--brand-blue);
+    color: #fff;
+  }
+  .btn-solid:hover {
+    background: var(--brand-blue-deep);
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-azure-dark);
   }
 }
 
@@ -142,7 +187,7 @@
     margin-top: 0.35rem;
   }
   .prose-ym :where(a):not(:where(.not-prose *)) {
-    color: var(--brand-green);
+    color: var(--brand-blue);
     text-decoration: underline;
     text-underline-offset: 4px;
   }

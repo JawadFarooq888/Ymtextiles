@@ -73,9 +73,9 @@ export function ProductView({
         colourId={selection.colourId}
         productName={product.name}
       />
-      <div className="md:sticky md:top-32 md:self-start">
+      <div>
         {header}
-        <div className="mt-3">
+        <div className="mt-5 border-t pt-5">
           {variant?.priceOverride != null ? (
             <p className="text-2xl font-medium text-brand-ink">{formatPence(price)}</p>
           ) : (
@@ -123,7 +123,7 @@ export function ProductView({
           </div>
         ) : null}
 
-        <div className="mt-8">{children}</div>
+        {children}
       </div>
     </div>
   );

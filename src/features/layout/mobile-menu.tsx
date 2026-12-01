@@ -15,89 +15,118 @@ import {
 import type { MenuItem } from "@/features/catalog/collections";
 import { cn } from "@/lib/utils";
 
+type NavLink = { label: string; href: string };
+
+const ROW = "flex min-h-12 items-center";
+const SUMMARY =
+  "flex min-h-12 cursor-pointer list-none items-center justify-between px-5 uppercase";
+
 export function MobileMenu({
-  items,
+  storeName,
+  shop,
+  links,
   helpLinks,
 }: {
-  items: MenuItem[];
-  helpLinks: { label: string; href: string }[];
+  storeName: string;
+  shop: MenuItem[];
+  links: NavLink[];
+  helpLinks: NavLink[];
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  const row = (l: NavLink, className?: string) => (
+    <li key={l.href}>
+      <Link
+        href={l.href}
+        onClick={close}
+        className={cn(ROW, "px-5 text-brand-ink uppercase", className)}
+      >
+        {l.label}
+      </Link>
+    </li>
+  );
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label="Open menu">
-          <MenuIcon className="size-5" />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-11 text-primary lg:hidden"
+          aria-label="Open menu"
+        >
+          <MenuIcon className="size-6" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[85vw] max-w-sm overflow-y-auto bg-background p-0">
+      <SheetContent
+        side="right"
+        className="w-[85vw] max-w-sm overflow-y-auto bg-white p-0 font-serif"
+      >
         <SheetHeader className="border-b px-5 py-4">
-          <SheetTitle className="font-heading text-2xl tracking-widest">YM TEXTILES</SheetTitle>
+          <SheetTitle className="font-heading text-xl tracking-widest uppercase">
+            {storeName}
+          </SheetTitle>
           <SheetDescription className="sr-only">Shop menu</SheetDescription>
         </SheetHeader>
         <nav aria-label="Mobile">
           <ul className="divide-y">
-            {items.map((item) => (
-              <li key={item.href}>
-                {item.children.length ? (
-                  <details className="group">
-                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-sm tracking-wide uppercase">
-                      <span className={cn(item.highlight ? "text-brand-sale" : "text-brand-ink")}>
-                        {item.label}
-                      </span>
-                      <ChevronDownIcon
-                        className="size-4 transition group-open:rotate-180"
-                        aria-hidden
-                      />
-                    </summary>
-                    <ul className="bg-secondary/60 pb-2">
-                      <li>
-                        <Link
-                          href={item.href}
-                          onClick={close}
-                          className="flex min-h-11 items-center px-8 text-sm font-medium text-primary"
-                        >
-                          Shop all {item.label}
-                        </Link>
+            {row({ label: "Home", href: "/" })}
+            <li>
+              <details className="group/shop">
+                <summary className={cn(SUMMARY, "text-brand-ink")}>
+                  <span>Shop</span>
+                  <ChevronDownIcon
+                    className="size-4 transition group-open/shop:rotate-180"
+                    aria-hidden
+                  />
+                </summary>
+                <ul className="divide-y border-t bg-brand-mist">
+                  {row({ label: "All products", href: "/collections/all" })}
+                  {shop.map((item) =>
+                    item.children.length ? (
+                      <li key={item.href}>
+                        <details className="group/category">
+                          <summary className={cn(SUMMARY, "text-brand-ink")}>
+                            <span>{item.label}</span>
+                            <ChevronDownIcon
+                              className="size-4 transition group-open/category:rotate-180"
+                              aria-hidden
+                            />
+                          </summary>
+                          <ul className="bg-white pb-2">
+                            <li>
+                              <Link
+                                href={item.href}
+                                onClick={close}
+                                className={cn(ROW, "px-8 font-bold text-primary")}
+                              >
+                                Shop all {item.label}
+                              </Link>
+                            </li>
+                            {item.children.map((child) => (
+                              <li key={child.href}>
+                                <Link href={child.href} onClick={close} className={cn(ROW, "px-8")}>
+                                  {child.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
                       </li>
-                      {item.children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            onClick={close}
-                            className="flex min-h-11 items-center px-8 text-sm"
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ) : (
-                  <Link
-                    href={item.href}
-                    onClick={close}
-                    className={cn(
-                      "flex min-h-12 items-center px-5 text-sm tracking-wide uppercase",
-                      item.highlight ? "text-brand-sale" : "text-brand-ink",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                )}
-              </li>
-            ))}
+                    ) : (
+                      row(item, item.highlight ? "text-brand-sale" : undefined)
+                    ),
+                  )}
+                </ul>
+              </details>
+            </li>
+            {links.map((l) => row(l))}
           </ul>
-          <ul className="mt-4 border-t px-5 py-4">
+          <ul className="border-t px-5 py-4">
             {helpLinks.map((l) => (
               <li key={l.href}>
-                <Link
-                  href={l.href}
-                  onClick={close}
-                  className="flex min-h-11 items-center text-sm text-brand-body"
-                >
+                <Link href={l.href} onClick={close} className="flex min-h-11 items-center">
                   {l.label}
                 </Link>
               </li>

@@ -2,27 +2,16 @@
 
 import { useActionState, useId } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { subscribeAction } from "@/features/newsletter/actions";
-import { cn } from "@/lib/utils";
 
-export function NewsletterForm({
-  source,
-  tone = "light",
-}: {
-  source: string;
-  tone?: "light" | "dark";
-}) {
+export function NewsletterForm({ source }: { source: string }) {
   const [state, formAction, pending] = useActionState(subscribeAction, undefined);
   const id = useId();
 
   if (state?.ok) {
     return (
-      <p
-        role="status"
-        className={cn("text-sm", tone === "dark" ? "text-brand-ivory" : "text-brand-ink")}
-      >
+      <p role="status" className="text-sm text-brand-ink">
         Thank you! You&apos;re on the list.
       </p>
     );
@@ -42,30 +31,22 @@ export function NewsletterForm({
           autoComplete="email"
           required
           placeholder="Your email address"
-          className="h-11 rounded-full bg-white px-4 text-brand-ink"
+          className="h-11 rounded-lg bg-brand-mist px-4 text-brand-ink"
         />
-        <Button
+        <button
           type="submit"
           disabled={pending}
-          className={cn(
-            "h-11 shrink-0 rounded-full px-6",
-            tone === "dark" && "bg-brand-ivory text-primary hover:bg-white",
-          )}
+          className="btn-accent min-h-11 shrink-0 text-sm disabled:opacity-60"
         >
           {pending ? "..." : "Sign up"}
-        </Button>
+        </button>
       </div>
-      <label
-        className={cn(
-          "flex items-start gap-2 text-xs",
-          tone === "dark" ? "text-brand-ivory/85" : "text-muted-foreground",
-        )}
-      >
+      <label className="flex items-start gap-2 text-xs text-muted-foreground">
         <input
           type="checkbox"
           name="consent"
           required
-          className="mt-0.5 size-5 shrink-0 accent-brand-gold"
+          className="mt-0.5 size-5 shrink-0 accent-primary"
         />
         <span>
           I&apos;d like to receive emails about new arrivals and offers. Unsubscribe at any time.
@@ -77,10 +58,7 @@ export function NewsletterForm({
         </span>
       </label>
       {state?.error ? (
-        <p
-          role="alert"
-          className={cn("text-xs", tone === "dark" ? "text-red-200" : "text-destructive")}
-        >
+        <p role="alert" className="text-xs text-destructive">
           {state.error}
         </p>
       ) : null}

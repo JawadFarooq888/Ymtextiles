@@ -22,7 +22,7 @@ export default async function OrderSummaryPage({ params }: { params: Params }) {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <p className="text-xs tracking-[0.3em] text-brand-gold-dark uppercase">Order summary</p>
+      <p className="text-xs tracking-[0.3em] text-brand-azure-dark uppercase">Order summary</p>
       <h1 className="mt-2 text-4xl font-semibold">{order.orderNumber}</h1>
       <p className="mt-2 text-sm">
         Placed {formatLondonDateTime(order.createdAt)} ·{" "}

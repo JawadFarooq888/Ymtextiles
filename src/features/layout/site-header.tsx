@@ -3,9 +3,10 @@ import { SearchIcon } from "lucide-react";
 import { BasketButton } from "@/features/basket/components/basket-button";
 import { buildMenu } from "@/features/catalog/collections";
 import { getActiveBanners, getCategoryTree } from "@/features/catalog/queries";
-import { MegaMenu } from "@/features/layout/mega-menu";
+import { Logo } from "@/features/layout/logo";
 import { MobileMenu } from "@/features/layout/mobile-menu";
-import { helpPageLinks } from "@/features/layout/links";
+import { DesktopNav } from "@/features/layout/shop-menu";
+import { helpPageLinks, mainPageLinks } from "@/features/layout/links";
 import { getPageLinks } from "@/features/content/queries";
 import { getSettings } from "@/lib/settings";
 
@@ -18,7 +19,7 @@ async function AnnouncementBar() {
   return (
     <aside
       aria-label="Announcement"
-      className="bg-primary px-4 py-2 text-center text-xs tracking-wide text-primary-foreground"
+      className="bg-brand-blue-deep px-4 py-1.5 text-center text-sm font-bold text-white"
     >
       {banner?.ctaUrl ? (
         <Link href={banner.ctaUrl} className="underline-offset-4 hover:underline">
@@ -32,51 +33,57 @@ async function AnnouncementBar() {
 }
 
 export async function SiteHeader() {
-  const [tree, settings, pages] = await Promise.all([
+  const [tree, settings, pages, links] = await Promise.all([
     getCategoryTree(),
     getSettings(),
     getPageLinks(),
+    mainPageLinks(),
   ]);
-  const menu = buildMenu(tree, {
+  const shop = buildMenu(tree, {
     showNewIn: settings.menuShowNewIn,
     showBestSellers: settings.menuShowBestSellers,
     showSale: settings.menuShowSale,
   });
-  const helpLinks = helpPageLinks(pages);
+  const mainHrefs = new Set(links.map((l) => l.href));
+  const helpLinks = helpPageLinks(pages).filter((l) => !mainHrefs.has(l.href));
+  const contact = links.find((l) => l.href === "/pages/contact");
 
   return (
     <>
       <a
         href="#main"
-        className="sr-only z-50 rounded-full bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
       <AnnouncementBar />
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="relative mx-auto max-w-7xl px-4">
-          <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center">
-            <div className="flex items-center">
-              <MobileMenu items={menu} helpLinks={helpLinks} />
-            </div>
+      <header className="sticky top-0 z-40 border-b bg-white">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr]">
+          <DesktopNav shop={shop} links={links} />
+          <Link href="/" className="shrink-0">
+            <Logo name={settings.storeName} />
+          </Link>
+          <div className="flex items-center justify-end gap-1">
             <Link
-              href="/"
-              className="font-heading text-2xl font-semibold tracking-[0.2em] text-brand-ink sm:text-3xl"
+              href="/search"
+              aria-label="Search"
+              className="flex size-11 items-center justify-center rounded-lg text-brand-ink hover:bg-secondary"
             >
-              YM TEXTILES
+              <SearchIcon className="size-5" />
             </Link>
-            <div className="flex items-center justify-end gap-1">
-              <Link
-                href="/search"
-                aria-label="Search"
-                className="flex size-11 items-center justify-center rounded-full text-brand-ink hover:bg-secondary"
-              >
-                <SearchIcon className="size-5" />
+            <BasketButton />
+            {contact ? (
+              <Link href={contact.href} className="btn-solid ml-2 whitespace-nowrap max-lg:hidden">
+                Contact Us
               </Link>
-              <BasketButton />
-            </div>
+            ) : null}
+            <MobileMenu
+              storeName={settings.storeName}
+              shop={shop}
+              links={links}
+              helpLinks={helpLinks}
+            />
           </div>
-          <MegaMenu items={menu} />
         </div>
       </header>
     </>

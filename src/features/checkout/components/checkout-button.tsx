@@ -23,7 +23,7 @@ export function CheckoutButton({ disabled }: { disabled?: boolean }) {
           else toast.error(result.error);
         })
       }
-      className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium tracking-wide text-primary-foreground uppercase hover:bg-primary/90 disabled:opacity-60"
+      className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium tracking-wide text-primary-foreground uppercase hover:bg-primary/90 disabled:opacity-60"
     >
       {pending ? (
         <Loader2Icon className="size-4 animate-spin" aria-hidden />

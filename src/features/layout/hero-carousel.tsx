@@ -19,7 +19,7 @@ export interface HeroSlide {
 const INTERVAL_MS = 6000;
 
 /** Accessible carousel: scroll-snap for swipe, auto-advance with a pause button, respects reduced motion. */
-export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+export function HeroCarousel({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -63,7 +63,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${slides.length}`}
-            className="relative h-[70vh] max-h-[640px] min-h-[420px] w-full shrink-0 snap-start"
+            className="relative flex h-[78svh] max-h-[760px] min-h-[540px] w-full shrink-0 snap-start items-center bg-brand-navy"
           >
             {s.image ? (
               <Image
@@ -75,21 +75,26 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 className="object-cover"
               />
             ) : (
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#2c6a57,#1f4d3f_55%,#16332a)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#0a7fe0,#055cb4_55%,#0b1b33)]" />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-6 pb-16 text-white md:pb-20">
-              <h2 className="max-w-2xl font-heading text-4xl leading-tight font-semibold text-white md:text-6xl">
+            <div className="absolute inset-0 bg-black/55 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/50 md:to-black/10" />
+            <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 text-center text-white md:text-left">
+              <p className="mb-5 font-sans text-sm font-bold tracking-[0.12em] uppercase">
+                {eyebrow}
+              </p>
+              <h2 className="mx-auto max-w-2xl font-serif text-5xl leading-[1.2] text-white md:mx-0 md:text-6xl">
                 {s.title}
               </h2>
               {s.subtitle ? (
-                <p className="mt-3 max-w-xl text-base text-white/90 md:text-lg">{s.subtitle}</p>
+                <p className="mx-auto mt-6 max-w-xl font-sans text-base text-white/95 md:mx-0 md:text-lg">
+                  {s.subtitle}
+                </p>
               ) : null}
               {s.ctaText && s.ctaUrl ? (
                 <Link
                   href={s.ctaUrl}
                   tabIndex={i === index ? 0 : -1}
-                  className="mt-6 inline-flex min-h-12 items-center rounded-full bg-brand-ivory px-8 text-sm font-medium tracking-wide text-primary uppercase hover:bg-white"
+                  className="btn-accent mt-7 min-w-52"
                 >
                   {s.ctaText}
                 </Link>
@@ -100,7 +105,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       {slides.length > 1 ? (
-        <div className="absolute right-4 bottom-4 flex items-center gap-2 md:right-8">
+        <div className="absolute inset-x-0 bottom-20 flex items-center justify-center gap-2 md:right-8 md:bottom-28 md:justify-end">
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}

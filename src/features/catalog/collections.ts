@@ -34,6 +34,8 @@ export interface ResolvedCollection {
   slug: string;
   title: string;
   description: string | null;
+  /** Banner picture: the category's own, or its parent's */
+  image: string | null;
   /** Breadcrumb trail of parent categories */
   parents: { name: string; slug: string }[];
   /** Child categories to show as quick links */
@@ -58,7 +60,7 @@ function descendantIds(node: NavCategory): string[] {
 export function resolveCollection(slug: string, tree: NavCategory[]): ResolvedCollection | null {
   const virtual = VIRTUAL_COLLECTIONS[slug];
   if (virtual) {
-    return { slug, ...virtual, parents: [], children: [] };
+    return { slug, ...virtual, image: null, parents: [], children: [] };
   }
   const found = flatten(tree).find(([n]) => n.slug === slug);
   if (!found) return null;
@@ -68,6 +70,7 @@ export function resolveCollection(slug: string, tree: NavCategory[]): ResolvedCo
     slug,
     title: node.name,
     description: node.description,
+    image: node.image ?? [...parents].reverse().find((n) => n.image)?.image ?? null,
     parents: parents.map((p) => ({ name: p.name, slug: p.slug })),
     children: node.children.map((c) => ({ name: c.name, slug: c.slug })),
     match: (p) => ids.has(p.categoryId),

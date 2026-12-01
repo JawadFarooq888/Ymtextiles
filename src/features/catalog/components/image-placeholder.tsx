@@ -16,7 +16,7 @@ export function ImagePlaceholder({
         ? { "aria-hidden": true }
         : { role: "img", "aria-label": label ?? "Photo coming soon" })}
       className={cn(
-        "flex h-full w-full flex-col items-center justify-center gap-1 bg-secondary text-brand-gold-dark",
+        "flex h-full w-full flex-col items-center justify-center gap-1 bg-secondary text-brand-azure-dark",
         className,
       )}
     >

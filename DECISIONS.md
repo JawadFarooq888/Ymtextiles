@@ -146,3 +146,20 @@ The business now sells **jeans only**: retail, for men, women, kids and unisex, 
   - Updated the text of built-in pages that had never been edited, and the default settings text.
   - Kept real orders.
 - **Incident**: while generating the migration, the production database URL was passed as Prisma's shadow database, and Prisma reset it. The owner restored it with Neon point-in-time restore (to 06:00 UTC). A separate Neon `dev` branch for local work and tests is strongly recommended.
+
+## Storefront redesign (2026-12-01)
+
+The owner asked for the shop to look and flow like vastersports.com, keeping the cart, card checkout and WhatsApp ordering, and keeping jeans only.
+
+- **Copied:** layout, section order, menu behaviour and the blue/cyan style. **Not copied:** their name, logo, photos, text, certificates or claims. All text is ours and pictures are the existing banners, categories and products.
+- **Header:** blue announcement strip, menu left (Home, Shop with side fly-outs, About Us, Contact us, FAQs), new YM logo in the middle, search, basket and Contact Us on the right. New In, Best Sellers and Sale moved inside the Shop menu; their Settings switches still work.
+- **Home:** hero, three overlapping category cards, introduction, category tiles, picture band, Why us, "Jeans That Fit You", new arrivals, best sellers, picture band, shop by wash with FAQs, guides and help cards. The newsletter form moved to the footer only.
+- **Left out because we have nothing real to show:** exhibitions, certificates, blog and "20 years" style claims.
+- **Listing pages:** picture banner; filters are in a drawer on all screen sizes. **Product page:** thumbnails under the photo, share buttons and tabbed details.
+- **FAQs:** new built-in page `faqs` (`## Question` then the answer). The default text shows until an admin creates a page with the address `faqs`.
+- **Contact form:** emails the Settings contact email (or `ADMIN_ALERT_EMAIL`) through Resend. Messages are not stored. If email can't be sent, the visitor is offered WhatsApp with the message filled in.
+- **Map:** loads only when the visitor presses "Show map", so Google sets no cookies before that.
+- **Placeholders** such as `[UK ADDRESS]` in Settings are hidden in the footer and contact page.
+- **Accessibility:** unlike the reference, text on cyan buttons is navy (white on that cyan fails WCAG contrast).
+- **Fonts:** Philosopher (headings), Times-style serif (storefront text), Mulish (forms, admin).
+- No database changes.

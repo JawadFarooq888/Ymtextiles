@@ -56,47 +56,15 @@ export function ProductGallery({
   };
 
   return (
-    <div className="grid gap-3 md:grid-cols-[72px_1fr] md:gap-4">
-      {shown.length > 1 ? (
-        <ul
-          className="order-2 hidden gap-2 md:order-1 md:grid md:content-start"
-          aria-label="Choose photo"
-        >
-          {shown.map((img, i) => (
-            <li key={img.id}>
-              <button
-                type="button"
-                onClick={() => select(i)}
-                aria-label={`Show photo ${i + 1}`}
-                aria-current={i === active}
-                className={cn(
-                  "relative block aspect-[3/4] w-full overflow-hidden rounded-lg border-2",
-                  i === active
-                    ? "border-primary"
-                    : "border-transparent opacity-70 hover:opacity-100",
-                )}
-              >
-                <Image
-                  src={cloudinaryUrl(img.url, 160)}
-                  alt=""
-                  fill
-                  sizes="72px"
-                  className="object-cover"
-                />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="relative order-1 md:order-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 self-start">
+      <div className="relative rounded-xl bg-white p-2 shadow-sm md:p-4">
         <div
           ref={trackRef}
           onScroll={(e) => {
             const t = e.currentTarget;
             setActive(Math.round(t.scrollLeft / t.clientWidth));
           }}
-          className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto rounded-2xl [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto rounded-lg [&::-webkit-scrollbar]:hidden"
         >
           {shown.map((img, i) => (
             <button
@@ -120,12 +88,12 @@ export function ProductGallery({
             </button>
           ))}
         </div>
-        <span className="pointer-events-none absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-background/85 text-brand-ink">
+        <span className="pointer-events-none absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-background/85 text-brand-ink">
           <ZoomInIcon className="size-4" aria-hidden />
         </span>
         {shown.length > 1 ? (
           <div
-            className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 md:hidden"
+            className="absolute inset-x-0 bottom-5 flex justify-center gap-1.5 md:hidden"
             aria-hidden
           >
             {shown.map((img, i) => (
@@ -140,6 +108,35 @@ export function ProductGallery({
           </div>
         ) : null}
       </div>
+
+      {shown.length > 1 ? (
+        <ul className="flex flex-wrap gap-3" aria-label="Choose photo">
+          {shown.map((img, i) => (
+            <li key={img.id}>
+              <button
+                type="button"
+                onClick={() => select(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-current={i === active}
+                className={cn(
+                  "relative block aspect-square w-20 overflow-hidden rounded-lg border-2 bg-white",
+                  i === active
+                    ? "border-primary"
+                    : "border-transparent opacity-60 hover:opacity-100",
+                )}
+              >
+                <Image
+                  src={cloudinaryUrl(img.url, 160)}
+                  alt=""
+                  fill
+                  sizes="80px"
+                  className="object-cover"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
         <DialogContent className="h-[92vh] max-w-[96vw] p-0 sm:max-w-[96vw]">

@@ -9,7 +9,8 @@ import { ConsentBanner, ConsentedAnalytics } from "@/features/consent/consent-ba
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   return (
-    <>
+    // The storefront reads in a serif face; forms and long copy switch to the sans.
+    <div className="font-serif [&_form]:font-sans">
       <SiteHeader />
       <main id="main" className="min-h-[60vh] pb-16 md:pb-0">
         {children}
@@ -23,6 +24,6 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <Toaster position="top-center" />
       <ConsentBanner />
       <ConsentedAnalytics />
-    </>
+    </div>
   );
 }
