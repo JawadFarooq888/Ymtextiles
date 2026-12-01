@@ -13,7 +13,17 @@ type NavLink = { label: string; href: string };
  * Desktop navigation: Home, a "Shop" drop-down whose categories fly out to the
  * side, then the information pages. Menus open on hover or from their buttons.
  */
-export function DesktopNav({ shop, links }: { shop: MenuItem[]; links: NavLink[] }) {
+export function DesktopNav({
+  shop,
+  links,
+  homeLabel,
+  shopLabel,
+}: {
+  shop: MenuItem[];
+  links: NavLink[];
+  homeLabel: string;
+  shopLabel: string;
+}) {
   const [open, setOpen] = useState(false);
   const [flyout, setFlyout] = useState<string | null>(null);
   const pathname = usePathname();
@@ -71,7 +81,7 @@ export function DesktopNav({ shop, links }: { shop: MenuItem[]; links: NavLink[]
             aria-current={pathname === "/" ? "page" : undefined}
             className={topLink(pathname === "/")}
           >
-            Home
+            {homeLabel}
           </Link>
         </li>
         <li
@@ -86,7 +96,7 @@ export function DesktopNav({ shop, links }: { shop: MenuItem[]; links: NavLink[]
           }}
         >
           <Link href="/collections/all" className={cn(topLink(isShop), "pr-0 xl:pr-0")}>
-            Shop
+            {shopLabel}
           </Link>
           <button
             ref={toggleRef}
@@ -173,7 +183,7 @@ export function DesktopNav({ shop, links }: { shop: MenuItem[]; links: NavLink[]
           ) : null}
         </li>
         {links.map((l) => (
-          <li key={l.href}>
+          <li key={`${l.href}-${l.label}`}>
             <Link
               href={l.href}
               aria-current={pathname === l.href ? "page" : undefined}

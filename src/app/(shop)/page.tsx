@@ -3,6 +3,7 @@ import { ProductGrid } from "@/features/catalog/components/product-card";
 import { getActiveBanners, getCatalogIndex, getCategoryTree } from "@/features/catalog/queries";
 import { facetOptions, sortProducts } from "@/features/catalog/filters";
 import { FaqList, parseFaqs } from "@/features/content/faq";
+import { getSiteContent } from "@/features/content/get-site-content";
 import { getPage } from "@/features/content/queries";
 import { parseWhyUs } from "@/features/content/why-us";
 import { HelpCards } from "@/features/home/help-cards";
@@ -15,27 +16,28 @@ import {
   WhyUs,
 } from "@/features/home/sections";
 import { Showcase } from "@/features/home/showcase";
-import { animate } from "@/features/motion/animate";
 import { HeroCarousel } from "@/features/layout/hero-carousel";
+import { onlyVisible } from "@/features/layout/links";
+import { animate } from "@/features/motion/animate";
+import { buildWhatsAppUrl } from "@/features/whatsapp/url";
 import { getSettings } from "@/lib/settings";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 
-const GUIDE_SLUGS = ["size-guide", "delivery-returns", "about"];
-
 export default async function HomePage() {
-  const [banners, index, tree, settings, faqPage, guidePages] = await Promise.all([
+  const [banners, index, tree, settings, content, faqPage] = await Promise.all([
     getActiveBanners(),
     getCatalogIndex(),
     getCategoryTree(),
     getSettings(),
+    getSiteContent(),
     getPage("faqs"),
-    Promise.all(GUIDE_SLUGS.map((slug) => getPage(slug))),
   ]);
+  const { homeIntro, homeCategories, homeWhy, homeProducts, homeBottom } = content;
 
   const hero = banners.filter((b) => b.placement === "HERO");
   const bannerImages = hero.flatMap((b) => (b.image ? [b.image] : []));
   const categoryImages = tree.flatMap((c) => (c.image ? [c.image] : []));
-  // Reuse the owner's banner and category pictures for the sections further down.
+  // Used where the owner has not chosen a picture of their own.
   const picture = (i: number) => bannerImages[i] ?? categoryImages[i] ?? bannerImages[0] ?? null;
 
   const newIn = sortProducts(
@@ -45,7 +47,7 @@ export default async function HomePage() {
   const bestSellers = index.products.filter((p) => p.isBestSeller).slice(0, 4);
   // Featured products that are not already shown under New arrivals.
   const featured = index.products
-    .filter((p) => p.isFeatured && !newIn.some((n) => n.id === p.id))
+    .filter((p) => p.isFeatured && !(homeProducts.showNew && newIn.some((n) => n.id === p.id)))
     .slice(0, 4);
   // One picture from each product for the sliding row.
   const showcase = index.products
@@ -55,9 +57,8 @@ export default async function HomePage() {
   const productImage =
     [...featured, ...index.products].find((p) => p.images.length)?.images[0]?.url ?? null;
   const faqs = faqPage ? parseFaqs(faqPage.body).slice(0, 5) : [];
-  const guides = guidePages.filter((p) => p !== null);
+  const guides = homeBottom.showGuides ? await onlyVisible(homeBottom.guides) : [];
   const points = parseWhyUs(settings.whyUs);
-  const aboutHref = guides.some((p) => p.slug === "about") ? "/pages/about" : "/collections/all";
 
   return (
     <>
@@ -70,83 +71,121 @@ export default async function HomePage() {
         <section className="bg-brand-navy px-4 py-32 text-center text-white">
           <p className="font-serif text-5xl">{settings.storeName}</p>
           <p className="mt-3">{settings.footerTagline}</p>
-          <Link href="/collections/all" className="btn-accent mt-7">
-            Shop all products
+          <Link href={homeCategories.bandLink} className="btn-accent mt-7">
+            {homeCategories.bandButton}
           </Link>
         </section>
       )}
 
-      <CategoryCards categories={tree} overlap={hero.length > 0} />
+      {homeIntro.showCards ? (
+        <CategoryCards
+          categories={tree}
+          overlap={hero.length > 0}
+          fallbackText={homeIntro.cardText}
+          linkLabel={homeIntro.cardLink}
+        />
+      ) : null}
 
-      <Intro
-        storeName={settings.storeName}
-        tagline={settings.footerTagline}
-        image={categoryImages[1] ?? picture(1)}
-        highlight={points[1]}
-        aboutHref={aboutHref}
-      />
+      {homeIntro.show ? (
+        <Intro
+          text={homeIntro}
+          image={homeIntro.image || (categoryImages[1] ?? picture(1))}
+          highlight={points[1]}
+        />
+      ) : null}
 
-      <CategoryTiles categories={tree} />
+      {homeCategories.showTiles ? (
+        <CategoryTiles categories={tree} heading={homeCategories.tilesHeading} />
+      ) : null}
 
-      <ImageBand
-        title="Browse the whole range"
-        text="Filter by size, colour and price to find what you need."
-        image={picture(1)}
-        href="/collections/all"
-        action="Shop all products"
-      />
+      {homeCategories.showBand ? (
+        <ImageBand
+          eyebrow={homeCategories.bandEyebrow}
+          title={homeCategories.bandTitle}
+          text={homeCategories.bandText}
+          image={homeCategories.bandImage || picture(1)}
+          href={homeCategories.bandLink}
+          action={homeCategories.bandButton}
+        />
+      ) : null}
 
-      <WhyUs storeName={settings.storeName} points={points} />
+      {homeWhy.showWhy ? (
+        <WhyUs eyebrow={homeWhy.whyEyebrow} heading={homeWhy.whyHeading} points={points} />
+      ) : null}
 
-      <ChooseGuide categories={tree} facets={facets} image={productImage} />
+      {homeWhy.showGuide ? (
+        <ChooseGuide
+          text={homeWhy}
+          categories={tree}
+          facets={facets}
+          image={homeWhy.image || productImage}
+        />
+      ) : null}
 
-      {newIn.length ? (
+      {homeProducts.showNew && newIn.length ? (
         <section className="mx-auto max-w-6xl px-4 pt-20" aria-labelledby="new-arrivals">
-          <SectionHeading id="new-arrivals" title="New arrivals" href="/collections/new-in" />
+          <SectionHeading
+            id="new-arrivals"
+            title={homeProducts.newHeading}
+            href="/collections/new-in"
+            viewAll={homeProducts.viewAll}
+          />
           <ProductGrid products={newIn} />
         </section>
       ) : null}
 
-      {bestSellers.length ? (
+      {homeProducts.showBest && bestSellers.length ? (
         <section className="mx-auto max-w-6xl px-4 pt-20" aria-labelledby="best-sellers">
-          <SectionHeading id="best-sellers" title="Best sellers" href="/collections/best-sellers" />
+          <SectionHeading
+            id="best-sellers"
+            title={homeProducts.bestHeading}
+            href="/collections/best-sellers"
+            viewAll={homeProducts.viewAll}
+          />
           <ProductGrid products={bestSellers} />
         </section>
       ) : null}
 
-      {featured.length ? (
+      {homeProducts.showFeatured && featured.length ? (
         <section className="mx-auto max-w-6xl px-4 pt-20" aria-labelledby="featured">
-          <SectionHeading id="featured" title="Featured products" href="/collections/all" />
+          <SectionHeading
+            id="featured"
+            title={homeProducts.featuredHeading}
+            href="/collections/all"
+            viewAll={homeProducts.viewAll}
+          />
           <ProductGrid products={featured} />
         </section>
       ) : null}
 
-      <ImageBand
-        eyebrow="About us"
-        title="Clothing for work, sport and every day"
-        text={settings.footerTagline}
-        image={picture(2)}
-        href={aboutHref}
-        action="Read more"
-      />
+      {homeBottom.showBand ? (
+        <ImageBand
+          eyebrow={homeBottom.bandEyebrow}
+          title={homeBottom.bandTitle}
+          text={homeBottom.bandText}
+          image={homeBottom.bandImage || picture(2)}
+          href={homeBottom.bandLink}
+          action={homeBottom.bandButton}
+        />
+      ) : null}
 
-      {showcase.length ? (
+      {homeProducts.showCollection && showcase.length ? (
         <section
           {...animate("right")}
           className="mx-auto max-w-6xl px-4 pt-20"
           aria-labelledby="our-collection"
         >
           <h2 id="our-collection" className="mb-6 text-center text-3xl text-brand-azure-dark">
-            Our Collection
+            {homeProducts.collectionHeading}
           </h2>
           <Showcase items={showcase} />
         </section>
       ) : null}
 
-      {faqs.length ? (
+      {homeBottom.showFaqs && faqs.length ? (
         <section {...animate("up")} className="mx-auto max-w-3xl px-4 pt-20" aria-labelledby="faqs">
           <h2 id="faqs" className="mb-6 text-center text-3xl text-brand-azure-dark">
-            FAQs
+            {homeBottom.faqHeading}
           </h2>
           <FaqList faqs={faqs} />
         </section>
@@ -155,19 +194,27 @@ export default async function HomePage() {
       {guides.length ? (
         <section className="mx-auto max-w-6xl px-4 pt-20 text-center" aria-labelledby="guides">
           <h2 id="guides" className="text-3xl">
-            Helpful Guides
+            {homeBottom.guidesHeading}
           </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {guides.map((p, i) => (
+          <ul className="mt-8 flex flex-wrap justify-center gap-4">
+            {guides.map((card, i) => (
               <li
-                key={p.slug}
-                {...animate("up", i * 200)}
-                className="hover-lift flex flex-col items-start rounded-xl bg-white p-6 text-left shadow-sm"
+                key={`${i}-${card.title}`}
+                {...animate("up", (i % 3) * 200)}
+                className="hover-lift flex w-full flex-col items-start rounded-xl bg-white p-6 text-left shadow-sm md:w-[calc(33.333%-0.7rem)]"
               >
-                <h3 className="text-xl font-bold">{p.title}</h3>
-                <p className="mt-2 mb-5 text-sm">{p.metaDescription}</p>
-                <Link href={`/pages/${p.slug}`} className="btn-accent mt-auto min-h-11">
-                  Read more<span className="sr-only">: {p.title}</span>
+                <h3 className="text-xl font-bold">{card.title}</h3>
+                <p className="mt-2 mb-5 text-sm">{card.text}</p>
+                <Link
+                  href={
+                    card.href === "whatsapp"
+                      ? buildWhatsAppUrl(settings.whatsappNumber, content.messages.whatsappQuestion)
+                      : card.href
+                  }
+                  className="btn-accent mt-auto min-h-11"
+                >
+                  {card.button}
+                  <span className="sr-only">: {card.title}</span>
                 </Link>
               </li>
             ))}
@@ -180,7 +227,17 @@ export default async function HomePage() {
   );
 }
 
-function SectionHeading({ id, title, href }: { id: string; title: string; href: string }) {
+function SectionHeading({
+  id,
+  title,
+  href,
+  viewAll,
+}: {
+  id: string;
+  title: string;
+  href: string;
+  viewAll: string;
+}) {
   return (
     <div {...animate("down")} className="mb-8 text-center">
       <h2 id={id} className="text-3xl md:text-4xl">
@@ -190,7 +247,7 @@ function SectionHeading({ id, title, href }: { id: string; title: string; href: 
         href={href}
         className="mt-1 inline-flex min-h-11 items-center text-sm text-primary underline-offset-4 hover:underline"
       >
-        View all
+        {viewAll}
       </Link>
     </div>
   );

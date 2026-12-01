@@ -5,7 +5,7 @@ import { requireAdmin } from "@/features/auth/guard";
 import { createUploadSignature } from "@/lib/cloudinary";
 import { fail, ok, type ActionResult } from "@/features/admin/action-result";
 
-const folderSchema = z.enum(["products", "categories", "banners"]);
+const folderSchema = z.enum(["products", "categories", "banners", "content"]);
 
 export type UploadSignature = ReturnType<typeof createUploadSignature>;
 

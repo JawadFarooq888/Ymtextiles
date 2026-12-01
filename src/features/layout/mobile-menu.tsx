@@ -26,17 +26,21 @@ export function MobileMenu({
   shop,
   links,
   helpLinks,
+  homeLabel,
+  shopLabel,
 }: {
   storeName: string;
   shop: MenuItem[];
   links: NavLink[];
   helpLinks: NavLink[];
+  homeLabel: string;
+  shopLabel: string;
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   const row = (l: NavLink, className?: string) => (
-    <li key={l.href}>
+    <li key={`${l.href}-${l.label}`}>
       <Link
         href={l.href}
         onClick={close}
@@ -71,11 +75,11 @@ export function MobileMenu({
         </SheetHeader>
         <nav aria-label="Mobile">
           <ul className="divide-y">
-            {row({ label: "Home", href: "/" })}
+            {row({ label: homeLabel, href: "/" })}
             <li>
               <details className="group/shop">
                 <summary className={cn(SUMMARY, "text-brand-ink")}>
-                  <span>Shop</span>
+                  <span>{shopLabel}</span>
                   <ChevronDownIcon
                     className="size-4 transition group-open/shop:rotate-180"
                     aria-hidden

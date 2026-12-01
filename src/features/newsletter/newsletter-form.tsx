@@ -5,14 +5,24 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { subscribeAction } from "@/features/newsletter/actions";
 
-export function NewsletterForm({ source }: { source: string }) {
+export function NewsletterForm({
+  source,
+  button,
+  consent,
+  thanks,
+}: {
+  source: string;
+  button: string;
+  consent: string;
+  thanks: string;
+}) {
   const [state, formAction, pending] = useActionState(subscribeAction, undefined);
   const id = useId();
 
   if (state?.ok) {
     return (
       <p role="status" className="text-sm text-brand-ink">
-        Thank you! You&apos;re on the list.
+        {thanks}
       </p>
     );
   }
@@ -38,7 +48,7 @@ export function NewsletterForm({ source }: { source: string }) {
           disabled={pending}
           className="btn-accent min-h-11 shrink-0 text-sm disabled:opacity-60"
         >
-          {pending ? "..." : "Sign up"}
+          {pending ? "..." : button}
         </button>
       </div>
       <label className="flex items-start gap-2 text-xs text-muted-foreground">
@@ -49,8 +59,7 @@ export function NewsletterForm({ source }: { source: string }) {
           className="mt-0.5 size-5 shrink-0 accent-primary"
         />
         <span>
-          I&apos;d like to receive emails about new arrivals and offers. Unsubscribe at any time.
-          See our{" "}
+          {consent} See our{" "}
           <Link href="/pages/privacy-policy" className="underline">
             privacy policy
           </Link>

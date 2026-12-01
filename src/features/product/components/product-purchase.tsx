@@ -16,7 +16,19 @@ import { cn } from "@/lib/utils";
 
 const SELECT_PROMPT = "Please select a size and colour";
 
-export function ProductPurchase(props: {
+/** Button words, editable in Admin → Website content. */
+export interface PurchaseLabels {
+  addToBasket: string;
+  whatsappButton: string;
+  soldOut: string;
+}
+
+export function ProductPurchase({
+  labels,
+  ...props
+}: {
+  labels: PurchaseLabels;
+  priceNote: string;
   product: ProductViewData & { image: string | null };
   lowStockThreshold: number;
   header: React.ReactNode;
@@ -26,7 +38,9 @@ export function ProductPurchase(props: {
   return (
     <ProductView
       {...props}
-      renderActions={(state) => <PurchaseActions product={props.product} state={state} />}
+      renderActions={(state) => (
+        <PurchaseActions product={props.product} state={state} labels={labels} />
+      )}
     />
   );
 }
@@ -34,9 +48,11 @@ export function ProductPurchase(props: {
 function PurchaseActions({
   product,
   state,
+  labels,
 }: {
   product: ProductViewData & { image: string | null };
   state: PurchaseState;
+  labels: PurchaseLabels;
 }) {
   const add = useBasket((s) => s.add);
   const [prompt, setPrompt] = useState<string | null>(null);
@@ -92,11 +108,7 @@ function PurchaseActions({
   }
 
   if (!anyStock) {
-    return (
-      <p className="rounded-2xl bg-secondary p-4 text-sm">
-        This product is sold out. Message us on WhatsApp to ask about restocks.
-      </p>
-    );
+    return <p className="rounded-2xl bg-secondary p-4 text-sm">{labels.soldOut}</p>;
   }
 
   // Buttons look disabled until a size and colour are chosen, but stay clickable so we can explain why.
@@ -110,7 +122,7 @@ function PurchaseActions({
         aria-describedby={prompt ? "purchase-prompt" : undefined}
         className={cn("btn-accent font-sans text-sm font-bold tracking-wide uppercase", dimmed)}
       >
-        <ShoppingBagIcon className="size-4" aria-hidden /> Add to basket
+        <ShoppingBagIcon className="size-4" aria-hidden /> {labels.addToBasket}
       </button>
       <button
         type="button"
@@ -127,7 +139,7 @@ function PurchaseActions({
         ) : (
           <MessageCircleIcon className="size-4" aria-hidden />
         )}
-        Order on WhatsApp
+        {labels.whatsappButton}
       </button>
       {prompt ? (
         <p

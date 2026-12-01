@@ -1,3 +1,4 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import Link from "next/link";
 import { MailIcon, MapPinIcon, MessageCircleIcon } from "lucide-react";
 import { helpPageLinks, legalPageLinks, mainPageLinks } from "@/features/layout/links";
@@ -13,11 +14,13 @@ const HEADING = "mb-3 font-heading text-xl font-bold text-brand-azure-dark";
 const LINK = "inline-flex min-h-8 items-center hover:text-primary hover:underline";
 
 export async function SiteFooter() {
-  const [settings, pages, mainLinks] = await Promise.all([
+  const [settings, pages, mainLinks, content] = await Promise.all([
     getSettings(),
     getPageLinks(),
     mainPageLinks(),
+    getSiteContent(),
   ]);
+  const { footer, listing, header } = content;
   const address = filledIn(settings.businessAddress);
   const social = [
     { label: "Instagram", href: settings.instagramUrl },
@@ -26,13 +29,17 @@ export async function SiteFooter() {
   ].filter((s): s is { label: string; href: string } => !!s.href);
 
   const quickLinks = [
-    { label: "Home", href: "/" },
-    { label: "All products", href: "/collections/all" },
-    settings.menuShowNewIn && { label: "New In", href: "/collections/new-in" },
-    settings.menuShowBestSellers && { label: "Best Sellers", href: "/collections/best-sellers" },
-    settings.menuShowSale && { label: "Sale", href: "/collections/sale" },
+    { label: header.homeLabel, href: "/" },
+    { label: listing.allTitle, href: "/collections/all" },
+    settings.menuShowNewIn && { label: listing.newTitle, href: "/collections/new-in" },
+    settings.menuShowBestSellers && {
+      label: listing.bestTitle,
+      href: "/collections/best-sellers",
+    },
+    settings.menuShowSale && { label: listing.saleTitle, href: "/collections/sale" },
     ...mainLinks,
     ...helpPageLinks(pages),
+    ...footer.extraLinks,
   ]
     .filter((l): l is { label: string; href: string } => !!l)
     .filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i);
@@ -44,7 +51,7 @@ export async function SiteFooter() {
         className="mx-auto grid max-w-7xl divide-y rounded-xl bg-white shadow-[0_10px_40px_rgb(15_23_42/0.1)] lg:grid-cols-[1.2fr_1.2fr_1.6fr] lg:divide-x lg:divide-y-0"
       >
         <div className="p-6 md:p-10">
-          <h2 className={HEADING}>Get in touch</h2>
+          <h2 className={HEADING}>{footer.contactHeading}</h2>
           <ul className="grid gap-1 text-brand-ink">
             <li>
               <a
@@ -90,7 +97,7 @@ export async function SiteFooter() {
           ) : null}
         </div>
         <div className="p-6 md:p-10">
-          <h2 className={HEADING}>Quick Links</h2>
+          <h2 className={HEADING}>{footer.linksHeading}</h2>
           <ul className="grid grid-cols-2 gap-x-4 text-brand-ink">
             {quickLinks.map((l) => (
               <li key={l.href}>
@@ -102,16 +109,19 @@ export async function SiteFooter() {
           </ul>
         </div>
         <div className="p-6 md:p-10">
-          <h2 className={HEADING}>Newsletter</h2>
-          <p className="mb-4 text-sm">
-            Be the first to hear about new arrivals and offers. No spam.
-          </p>
-          <NewsletterForm source="footer" />
+          <h2 className={HEADING}>{footer.newsletterHeading}</h2>
+          {footer.newsletterText ? <p className="mb-4 text-sm">{footer.newsletterText}</p> : null}
+          <NewsletterForm
+            source="footer"
+            button={footer.newsletterButton}
+            consent={footer.newsletterConsent}
+            thanks={footer.newsletterThanks}
+          />
         </div>
       </div>
       <div className="mx-auto mt-6 flex max-w-7xl flex-wrap items-center justify-between gap-3 text-sm">
         <p>
-          © {new Date().getFullYear()} {settings.storeName}. All prices in GBP and include VAT.
+          © {new Date().getFullYear()} {settings.storeName}. {footer.bottomNote}
         </p>
         <ul className="flex flex-wrap items-center gap-x-4">
           {legalPageLinks(pages).map((l) => (

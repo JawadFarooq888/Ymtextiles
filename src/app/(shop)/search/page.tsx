@@ -1,8 +1,9 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import type { Metadata } from "next";
 import { SearchIcon } from "lucide-react";
 import { PageBanner } from "@/features/layout/page-banner";
 import { ProductGrid } from "@/features/catalog/components/product-card";
-import { getCatalogIndex, searchProductIds } from "@/features/catalog/queries";
+import { getActiveBanners, getCatalogIndex, searchProductIds } from "@/features/catalog/queries";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -12,7 +13,13 @@ export const metadata: Metadata = {
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
-  const sp = await searchParams;
+  const [sp, content, banners] = await Promise.all([
+    searchParams,
+    getSiteContent(),
+    getActiveBanners(),
+  ]);
+  const text = content.listing;
+  const image = text.bannerImage || banners.find((b) => b.placement === "HERO" && b.image)?.image;
   const q = (typeof sp.q === "string" ? sp.q : "").trim().slice(0, 100);
 
   let results: Awaited<ReturnType<typeof getCatalogIndex>>["products"] = [];
@@ -24,7 +31,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      <PageBanner title="Search" eyebrow="Shop" />
+      <PageBanner title={text.searchTitle} eyebrow={text.eyebrow} image={image} />
       <form role="search" action="/search" className="mx-auto mt-8 flex max-w-xl gap-2">
         <label htmlFor="search-q" className="sr-only">
           Search products
@@ -35,7 +42,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           type="search"
           defaultValue={q}
           autoFocus={!q}
-          placeholder="Try hoodie, jacket, black..."
+          placeholder={text.searchPlaceholder}
           className="h-12 min-w-0 flex-1 rounded-lg border border-input bg-white px-5 text-base"
         />
         <button
@@ -58,10 +65,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           {results.length ? (
             <ProductGrid products={results} priorityCount={4} />
           ) : (
-            <p className="rounded-2xl bg-secondary p-8 text-center">
-              Nothing found. Try another word, such as a product (hoodie, jacket, scrubs) or a
-              colour (black, navy).
-            </p>
+            <p className="rounded-2xl bg-secondary p-8 text-center">{text.searchEmpty}</p>
           )}
         </section>
       ) : null}

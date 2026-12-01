@@ -1,3 +1,4 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!product) return {};
   const description =
     product.seoDescription ??
-    (product.description.slice(0, 155) || `${product.name} at YM Textiles.`);
+    (product.description.slice(0, 155) || `${product.name} at ${(await getSettings()).storeName}.`);
   const image = product.images[0];
   return {
     title: product.seoTitle ?? product.name,
@@ -43,11 +44,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const [product, settings, index] = await Promise.all([
+  const [product, settings, index, content] = await Promise.all([
     getProductBySlug(slug),
     getSettings(),
     getCatalogIndex(),
+    getSiteContent(),
   ]);
+  const text = content.product;
   if (!product) notFound();
 
   const chart = product.sizeChart
@@ -87,14 +90,14 @@ export default async function ProductPage({ params }: { params: Params }) {
       ? [
           {
             id: "description",
-            label: "Description",
+            label: text.descriptionTab,
             content: <p className="whitespace-pre-line">{product.description}</p>,
           },
         ]
       : []),
     {
       id: "details",
-      label: "Fit, fabric and care",
+      label: text.detailsTab,
       content: (
         <>
           <ul className="grid list-disc gap-1 pl-5">
@@ -112,7 +115,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     },
     {
       id: "delivery",
-      label: "Delivery and returns",
+      label: text.deliveryTab,
       content: (
         <>
           <ul className="grid list-disc gap-1 pl-5">
@@ -180,6 +183,12 @@ export default async function ProductPage({ params }: { params: Params }) {
           image: product.images[0]?.url ?? null,
         }}
         lowStockThreshold={settings.lowStockThreshold}
+        priceNote={text.priceNote}
+        labels={{
+          addToBasket: text.addToBasket,
+          whatsappButton: text.whatsappButton,
+          soldOut: text.soldOut,
+        }}
         header={
           <>
             <p className="eyebrow">{eyebrow || product.category.name}</p>
@@ -211,6 +220,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             ...(product.category.parent ? [product.category.parent] : []),
           ]}
           tags={product.tags}
+          showShare={text.showShare}
         />
       </ProductPurchase>
 
@@ -221,7 +231,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       {related.length ? (
         <section className="mt-16" aria-labelledby="related">
           <h2 id="related" className="mb-6 text-2xl font-bold">
-            Related products
+            {text.relatedHeading}
           </h2>
           <ProductGrid products={related} />
         </section>

@@ -40,6 +40,7 @@ export function ProductView({
   lowStockThreshold,
   header,
   sizeChartTrigger,
+  priceNote,
   renderActions,
   children,
 }: {
@@ -47,6 +48,7 @@ export function ProductView({
   lowStockThreshold: number;
   header: React.ReactNode;
   sizeChartTrigger?: React.ReactNode;
+  priceNote: string;
   renderActions?: (state: PurchaseState) => React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -86,7 +88,7 @@ export function ProductView({
               showPercent
             />
           )}
-          <p className="mt-1 text-xs text-muted-foreground">Price includes VAT.</p>
+          {priceNote ? <p className="mt-1 text-xs text-muted-foreground">{priceNote}</p> : null}
         </div>
 
         <div className="mt-8">

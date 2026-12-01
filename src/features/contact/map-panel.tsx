@@ -7,7 +7,17 @@ import { MapPinIcon } from "lucide-react";
  * Google Map of the shop address. It loads only when asked for, so Google sets no
  * cookies on visitors who don't want the map.
  */
-export function MapPanel({ address, storeName }: { address: string; storeName: string }) {
+export function MapPanel({
+  address,
+  storeName,
+  button,
+  note,
+}: {
+  address: string;
+  storeName: string;
+  button: string;
+  note: string;
+}) {
   const [shown, setShown] = useState(false);
   const query = encodeURIComponent(address.replace(/\s+/g, " "));
 
@@ -25,11 +35,9 @@ export function MapPanel({ address, storeName }: { address: string; storeName: s
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
           <MapPinIcon className="size-8 text-primary" aria-hidden />
           <button type="button" onClick={() => setShown(true)} className="btn-solid">
-            Show map
+            {button}
           </button>
-          <p className="font-sans text-xs text-muted-foreground">
-            The map is provided by Google, which may set cookies.
-          </p>
+          <p className="font-sans text-xs text-muted-foreground">{note}</p>
         </div>
       )}
     </div>

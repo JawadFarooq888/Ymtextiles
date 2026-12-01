@@ -1,3 +1,4 @@
+import type { SiteContent } from "@/features/content/site-content";
 import type { Settings } from "@prisma/client";
 import { MailIcon, MapPinIcon, MessageCircleIcon } from "lucide-react";
 import { ContactForm } from "@/features/contact/contact-form";
@@ -8,7 +9,13 @@ import { formatPhone } from "@/lib/uk";
 import { filledIn } from "@/lib/utils";
 
 /** Contact page: how to reach the shop (and a map) beside the message form. */
-export function ContactSection({ settings }: { settings: Settings }) {
+export function ContactSection({
+  settings,
+  text,
+}: {
+  settings: Settings;
+  text: SiteContent["contact"];
+}) {
   const address = filledIn(settings.businessAddress);
   return (
     <div className="grid gap-10 lg:grid-cols-2">
@@ -46,13 +53,20 @@ export function ContactSection({ settings }: { settings: Settings }) {
             </li>
           ) : null}
         </ul>
-        {address ? <MapPanel address={address} storeName={settings.storeName} /> : null}
+        {address ? (
+          <MapPanel
+            address={address}
+            storeName={settings.storeName}
+            button={text.mapButton}
+            note={text.mapNote}
+          />
+        ) : null}
       </div>
       <section {...animate("right")} aria-labelledby="send-message">
         <h2 id="send-message" className="mb-4 text-center text-2xl text-brand-azure-dark">
-          Send us a Message
+          {text.formHeading}
         </h2>
-        <ContactForm />
+        <ContactForm button={text.sendButton} thanks={text.thanks} privacyNote={text.privacyNote} />
       </section>
     </div>
   );

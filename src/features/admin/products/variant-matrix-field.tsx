@@ -186,12 +186,12 @@ export function VariantMatrixField({
             </fieldset>
           ) : null}
           <p className="text-xs text-muted-foreground">
-            Waist × length sizes come from Admin → Sizes &amp; washes. {chosenSizes.length} size(s)
+            Waist × length sizes come from Admin → Sizes &amp; colours. {chosenSizes.length} size(s)
             selected.
           </p>
         </div>
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-brand-ink">Washes / colours</legend>
+          <legend className="mb-2 text-sm font-medium text-brand-ink">Colours</legend>
           <div className="flex flex-wrap gap-2">
             {colours.map((c) => (
               <Label

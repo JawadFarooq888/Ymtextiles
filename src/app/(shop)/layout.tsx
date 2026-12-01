@@ -1,3 +1,4 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import { Toaster } from "@/components/ui/sonner";
 import { BasketDrawer } from "@/features/basket/components/basket-drawer";
 import { SiteFooter } from "@/features/layout/site-footer";
@@ -8,7 +9,7 @@ import { ScrollReveal } from "@/features/motion/scroll-reveal";
 import { ConsentBanner, ConsentedAnalytics } from "@/features/consent/consent-banner";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, content] = await Promise.all([getSettings(), getSiteContent()]);
   return (
     // The storefront reads in a serif face; forms and long copy switch to the sans.
     <div className="font-serif [&_form]:font-sans">
@@ -20,10 +21,10 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <BasketDrawer freeDeliveryThreshold={settings.freeDeliveryThreshold} />
       <FloatingWhatsApp
         number={settings.whatsappNumber}
-        defaultMessage={`Hi ${settings.storeName}, I have a question.`}
+        defaultMessage={content.messages.whatsappQuestion}
       />
       <Toaster position="top-center" />
-      <ConsentBanner />
+      <ConsentBanner title={content.messages.cookieTitle} text={content.messages.cookieText} />
       <ScrollReveal />
       <ConsentedAnalytics />
     </div>

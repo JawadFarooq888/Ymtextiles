@@ -11,6 +11,7 @@ import {
   StoreIcon,
 } from "lucide-react";
 import type { NavCategory } from "@/features/catalog/types";
+import { fillPlaceholders, type SiteContent } from "@/features/content/site-content";
 import type { FacetOptions } from "@/features/catalog/filters";
 import { animate } from "@/features/motion/animate";
 import { cloudinaryUrl } from "@/lib/image";
@@ -24,9 +25,13 @@ const NAVY_FILL = "bg-[linear-gradient(120deg,#055cb4,#0b1b33_75%)]";
 export function CategoryCards({
   categories,
   overlap,
+  fallbackText,
+  linkLabel,
 }: {
   categories: NavCategory[];
   overlap: boolean;
+  fallbackText: string;
+  linkLabel: string;
 }) {
   if (!categories.length) return null;
   return (
@@ -45,12 +50,12 @@ export function CategoryCards({
           >
             <Icon className="size-12 stroke-1 text-[#243b7a]" aria-hidden />
             <h2 className="mt-4 text-2xl">{c.name}</h2>
-            <p className="mt-2 text-sm">{c.description ?? "Browse every colour and size."}</p>
+            <p className="mt-2 text-sm">{c.description ?? fallbackText}</p>
             <Link
               href={`/collections/${c.slug}`}
               className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-brand-ink hover:text-primary"
             >
-              <ArrowRightIcon className="size-4" aria-hidden /> Discover more
+              <ArrowRightIcon className="size-4" aria-hidden /> {linkLabel}
               <span className="sr-only"> in {c.name}</span>
             </Link>
           </li>
@@ -62,31 +67,25 @@ export function CategoryCards({
 
 /** Short introduction beside a picture with a floating card. */
 export function Intro({
-  storeName,
-  tagline,
+  text,
   image,
   highlight,
-  aboutHref,
 }: {
-  storeName: string;
-  tagline: string;
+  text: SiteContent["homeIntro"];
   image: string | null;
   highlight: { title: string; text: string } | undefined;
-  aboutHref: string;
 }) {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-20 md:grid-cols-2">
       <div {...animate("bounce-left")}>
-        <p className="eyebrow">{storeName}</p>
-        <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-          Your style, your colour, your size.
-        </h2>
-        <p className="mt-5 max-w-md">
-          {tagline} Choose your colour and size, then order online or on WhatsApp.
-        </p>
-        <Link href={aboutHref} className="btn-accent mt-7">
-          Discover more
-        </Link>
+        {text.eyebrow ? <p className="eyebrow">{text.eyebrow}</p> : null}
+        <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">{text.heading}</h2>
+        {text.text ? <p className="mt-5 max-w-md">{text.text}</p> : null}
+        {text.button ? (
+          <Link href={text.buttonLink} className="btn-accent mt-7">
+            {text.button}
+          </Link>
+        ) : null}
       </div>
       <div {...animate("right")} className="relative pb-16 md:pl-6">
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white shadow-lg">
@@ -116,15 +115,21 @@ export function Intro({
 }
 
 /** Picture tiles with the category name across the middle. */
-export function CategoryTiles({ categories }: { categories: NavCategory[] }) {
+export function CategoryTiles({
+  categories,
+  heading,
+}: {
+  categories: NavCategory[];
+  heading: string;
+}) {
   if (!categories.length) return null;
   return (
     <section className="mx-auto max-w-6xl px-4 pt-20 text-center" aria-labelledby="our-categories">
       <h2 id="our-categories" {...animate("down")} className="mb-8 text-3xl md:text-4xl">
-        Our Categories
+        {heading}
       </h2>
       <ul className="flex flex-wrap justify-center gap-4">
-        {categories.slice(0, 10).map((c, i) => (
+        {categories.map((c, i) => (
           <li
             key={c.id}
             {...animate("zoom", (i % 5) * 100)}
@@ -194,7 +199,7 @@ export function ImageBand({
             </p>
           ) : null}
           <h2 className="font-serif text-3xl text-white md:text-4xl">{title}</h2>
-          <p className="mt-3">{text}</p>
+          {text ? <p className="mt-3">{text}</p> : null}
           <Link href={href} className="btn-accent mt-6">
             {action}
           </Link>
@@ -205,19 +210,23 @@ export function ImageBand({
 }
 
 export function WhyUs({
-  storeName,
+  eyebrow,
+  heading,
   points,
 }: {
-  storeName: string;
+  eyebrow: string;
+  heading: string;
   points: { title: string; text: string }[];
 }) {
   return (
     <section className="mx-auto max-w-6xl px-4 pt-20 text-center" aria-labelledby="why-us">
-      <p {...animate("fade")} className="eyebrow">
-        Why choose us
-      </p>
+      {eyebrow ? (
+        <p {...animate("fade")} className="eyebrow">
+          {eyebrow}
+        </p>
+      ) : null}
       <h2 id="why-us" className="mt-2 text-3xl md:text-4xl">
-        Why {storeName}
+        {heading}
       </h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {points.map(({ title, text }, i) => {
@@ -239,41 +248,33 @@ export function WhyUs({
   );
 }
 
-/** A product picture with four numbered notes around it, built from what is in the catalogue. */
+/** A product picture with four numbered notes around it. */
 export function ChooseGuide({
+  text,
   categories,
   facets,
   image,
 }: {
+  text: SiteContent["homeWhy"];
   categories: NavCategory[];
   facets: FacetOptions;
   image: string | null;
 }) {
-  const list = (values: string[]) => values.join(", ");
-  const sizes = facets.otherSizes.map((s) => s.label);
-
-  const notes = [
-    {
-      title: "Pick a category",
-      text: categories.length
-        ? `Shop ${list(categories.map((c) => c.name))}.`
-        : "Start with the kind of clothing you need.",
-    },
-    {
-      title: "Choose your colour",
-      text: facets.colours.length
-        ? `${facets.colours.length} colours to filter by. Photos change with the colour you pick.`
-        : "Pick the colour you like.",
-    },
-    {
-      title: "Select your size",
-      text: sizes.length ? `Sizes listed: ${list(sizes)}.` : "Choose the size that fits you.",
-    },
-    {
-      title: "Ask before you order",
-      text: "Unsure about size or colour? Message us on WhatsApp.",
-    },
-  ];
+  // Facts from the catalogue that the step texts can mention.
+  const words = {
+    categories: categories.map((c) => c.name).join(", "),
+    colourCount: String(facets.colours.length),
+    sizes: facets.otherSizes.map((s) => s.label).join(", "),
+  };
+  const notes = fillPlaceholders(
+    [
+      { title: text.step1Title, text: text.step1Text },
+      { title: text.step2Title, text: text.step2Text },
+      { title: text.step3Title, text: text.step3Text },
+      { title: text.step4Title, text: text.step4Text },
+    ],
+    words,
+  );
 
   const note = (i: number) => (
     <li
@@ -291,11 +292,11 @@ export function ChooseGuide({
     <section className="mx-auto max-w-6xl px-4 pt-20" aria-labelledby="choose-guide">
       <div className="rounded-xl bg-brand-mist px-4 py-12 md:px-10">
         <div className="text-center">
-          <p className="eyebrow">How to choose</p>
+          {text.eyebrow ? <p className="eyebrow">{text.eyebrow}</p> : null}
           <h2 id="choose-guide" className="mt-2 text-3xl md:text-4xl">
-            Find Your Style
+            {text.heading}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl">Four quick steps to the right piece for you.</p>
+          {text.intro ? <p className="mx-auto mt-3 max-w-2xl">{text.intro}</p> : null}
         </div>
         <div className="mt-10 grid items-center gap-6 lg:grid-cols-[1fr_1.1fr_1fr]">
           <ol className="grid gap-6">
@@ -321,11 +322,13 @@ export function ChooseGuide({
             {note(3)}
           </ol>
         </div>
-        <div className="mt-8 text-center">
-          <Link href="/pages/size-guide" className="btn-accent">
-            Open the size guide
-          </Link>
-        </div>
+        {text.button ? (
+          <div className="mt-8 text-center">
+            <Link href={text.buttonLink} className="btn-accent">
+              {text.button}
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

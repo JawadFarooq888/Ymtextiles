@@ -1,3 +1,4 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/features/catalog/components/breadcrumbs";
@@ -36,14 +37,16 @@ export default async function ContentPage({ params }: { params: Params }) {
   const { slug } = await params;
   const page = await getPage(slug);
   if (!page) notFound();
-  const [settings, sizeCharts, banners] = await Promise.all([
+  const [settings, sizeCharts, banners, content] = await Promise.all([
     getSettings(),
     slug === "size-guide" ? getSizeChartsForGuide() : Promise.resolve([]),
     getActiveBanners(),
+    getSiteContent(),
   ]);
   const ctx = { settings, sizeCharts };
   const faqs = slug === "faqs" ? parseFaqs(page.body) : [];
-  const image = banners.find((b) => b.placement === "HERO" && b.image)?.image;
+  const image =
+    content.listing.bannerImage || banners.find((b) => b.placement === "HERO" && b.image)?.image;
 
   const text = (
     <div className="prose-ym rounded-xl bg-white p-6 shadow-sm md:p-10">
@@ -62,7 +65,7 @@ export default async function ContentPage({ params }: { params: Params }) {
         </div>
         {slug === "contact" ? (
           <div className="grid gap-10">
-            <ContactSection settings={settings} />
+            <ContactSection settings={settings} text={content.contact} />
             {page.body.trim() ? text : null}
           </div>
         ) : (

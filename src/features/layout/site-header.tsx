@@ -1,3 +1,4 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import Link from "next/link";
 import { SearchIcon } from "lucide-react";
 import { BasketButton } from "@/features/basket/components/basket-button";
@@ -33,20 +34,25 @@ async function AnnouncementBar() {
 }
 
 export async function SiteHeader() {
-  const [tree, settings, pages, links] = await Promise.all([
+  const [tree, settings, pages, links, content] = await Promise.all([
     getCategoryTree(),
     getSettings(),
     getPageLinks(),
     mainPageLinks(),
+    getSiteContent(),
   ]);
-  const shop = buildMenu(tree, {
-    showNewIn: settings.menuShowNewIn,
-    showBestSellers: settings.menuShowBestSellers,
-    showSale: settings.menuShowSale,
-  });
+  const { header } = content;
+  const shop = buildMenu(
+    tree,
+    {
+      showNewIn: settings.menuShowNewIn,
+      showBestSellers: settings.menuShowBestSellers,
+      showSale: settings.menuShowSale,
+    },
+    content.listing,
+  );
   const mainHrefs = new Set(links.map((l) => l.href));
   const helpLinks = helpPageLinks(pages).filter((l) => !mainHrefs.has(l.href));
-  const contact = links.find((l) => l.href === "/pages/contact");
 
   return (
     <>
@@ -59,9 +65,14 @@ export async function SiteHeader() {
       <AnnouncementBar />
       <header className="sticky top-0 z-40 border-b bg-white">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr]">
-          <DesktopNav shop={shop} links={links} />
+          <DesktopNav
+            shop={shop}
+            links={links}
+            homeLabel={header.homeLabel}
+            shopLabel={header.shopLabel}
+          />
           <Link href="/" className="shrink-0">
-            <Logo name={settings.storeName} />
+            <Logo name={settings.storeName} image={header.logo} />
           </Link>
           <div className="flex items-center justify-end gap-1">
             <Link
@@ -72,9 +83,12 @@ export async function SiteHeader() {
               <SearchIcon className="size-5" />
             </Link>
             <BasketButton />
-            {contact ? (
-              <Link href={contact.href} className="btn-solid ml-2 whitespace-nowrap max-lg:hidden">
-                Contact Us
+            {header.buttonLabel ? (
+              <Link
+                href={header.buttonLink}
+                className="btn-solid ml-2 whitespace-nowrap max-lg:hidden"
+              >
+                {header.buttonLabel}
               </Link>
             ) : null}
             <MobileMenu
@@ -82,6 +96,8 @@ export async function SiteHeader() {
               shop={shop}
               links={links}
               helpLinks={helpLinks}
+              homeLabel={header.homeLabel}
+              shopLabel={header.shopLabel}
             />
           </div>
         </div>

@@ -8,14 +8,22 @@ import { sendContactAction } from "@/features/contact/actions";
 const FIELD =
   "w-full rounded-lg border border-input bg-white px-4 text-base text-brand-ink shadow-xs";
 
-export function ContactForm() {
+export function ContactForm({
+  button,
+  thanks,
+  privacyNote,
+}: {
+  button: string;
+  thanks: string;
+  privacyNote: string;
+}) {
   const [state, formAction, pending] = useActionState(sendContactAction, undefined);
   const id = useId();
 
   if (state?.ok) {
     return (
       <p role="status" className="rounded-xl bg-white p-6 text-center text-brand-ink shadow-sm">
-        Thank you! Your message has been sent. We will reply by email.
+        {thanks}
       </p>
     );
   }
@@ -64,7 +72,7 @@ export function ContactForm() {
       {/* Honeypot for bots */}
       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden hidden />
       <button type="submit" disabled={pending} className="btn-accent w-full disabled:opacity-60">
-        {pending ? "Sending..." : "Send"}
+        {pending ? "Sending..." : button}
       </button>
       {state?.error ? (
         <p role="alert" className="text-sm font-bold text-destructive">
@@ -82,7 +90,7 @@ export function ContactForm() {
         </a>
       ) : null}
       <p className="text-xs text-muted-foreground">
-        We use these details only to reply to you. See our{" "}
+        {privacyNote} See our{" "}
         <Link href="/pages/privacy-policy" className="underline">
           privacy policy
         </Link>

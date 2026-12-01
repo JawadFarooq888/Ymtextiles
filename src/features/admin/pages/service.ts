@@ -2,10 +2,25 @@ import "server-only";
 import type { z } from "zod";
 import { db } from "@/lib/db";
 import { UserError } from "@/features/admin/action-result";
-import { SYSTEM_PAGE_SLUGS } from "@/features/content/defaults";
+import { SYSTEM_PAGES, SYSTEM_PAGE_SLUGS } from "@/features/content/defaults";
 import type { pageSchema } from "@/features/admin/pages/schema";
 
-export function listPages() {
+/** Add any built-in page that has no saved copy yet, so it can be edited. */
+async function ensureSystemPages() {
+  await db.page.createMany({
+    skipDuplicates: true, // existing pages, edited or not, are never touched
+    data: SYSTEM_PAGES.map(({ slug, title, body, metaDescription, sortOrder }) => ({
+      slug,
+      title,
+      body,
+      metaDescription,
+      sortOrder,
+    })),
+  });
+}
+
+export async function listPages() {
+  await ensureSystemPages();
   return db.page.findMany({ orderBy: [{ sortOrder: "asc" }, { title: "asc" }] });
 }
 

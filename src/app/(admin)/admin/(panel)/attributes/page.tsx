@@ -20,7 +20,7 @@ export default async function AttributesPage() {
   return (
     <>
       <PageHeader
-        title="Sizes & washes"
+        title="Sizes & colours"
         description="Used to build product variants. Items in use by variants cannot be deleted."
       />
       <div className="grid gap-6 lg:grid-cols-2">

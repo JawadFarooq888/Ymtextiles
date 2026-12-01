@@ -1,3 +1,5 @@
+import { getSettings } from "@/lib/settings";
+import { getSiteContent } from "@/features/content/get-site-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,9 +7,9 @@ import { Breadcrumbs } from "@/features/catalog/components/breadcrumbs";
 import { FilterDrawer, SortSelect } from "@/features/catalog/components/collection-filters";
 import { Pagination } from "@/features/catalog/components/pagination";
 import { ProductGrid } from "@/features/catalog/components/product-card";
-import { resolveCollection } from "@/features/catalog/collections";
+import { bannerPictures, resolveCollection } from "@/features/catalog/collections";
 import { applyFilters, facetOptions, parseFilters } from "@/features/catalog/filters";
-import { getActiveBanners, getCatalogIndex, getCategoryTree } from "@/features/catalog/queries";
+import { getCatalogIndex, getCategoryTree } from "@/features/catalog/queries";
 import { HelpCards } from "@/features/home/help-cards";
 import { PageBanner } from "@/features/layout/page-banner";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
@@ -17,13 +19,18 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const collection = resolveCollection(slug, await getCategoryTree());
+  const [tree, settings, content] = await Promise.all([
+    getCategoryTree(),
+    getSettings(),
+    getSiteContent(),
+  ]);
+  const collection = resolveCollection(slug, tree, content.listing);
   if (!collection) return {};
   return {
     title: collection.title,
     description:
       collection.description ??
-      `Shop ${collection.title} at YM Textiles. Clothing stocked in the UK.`,
+      `Shop ${collection.title} at ${settings.storeName}. ${settings.footerTagline}`,
     alternates: { canonical: `/collections/${slug}` },
   };
 }
@@ -35,14 +42,15 @@ export default async function CollectionPage({
   params: Params;
   searchParams: SearchParams;
 }) {
-  const [{ slug }, sp, tree, index, banners] = await Promise.all([
+  const [{ slug }, sp, tree, index, content] = await Promise.all([
     params,
     searchParams,
     getCategoryTree(),
     getCatalogIndex(),
-    getActiveBanners(),
+    getSiteContent(),
   ]);
-  const collection = resolveCollection(slug, tree);
+  const text = content.listing;
+  const collection = resolveCollection(slug, tree, text);
   if (!collection) notFound();
 
   const filters = parseFilters(sp);
@@ -55,18 +63,15 @@ export default async function CollectionPage({
     ...collection.parents.map((p) => ({ name: p.name, href: `/collections/${p.slug}` })),
     { name: collection.title },
   ];
-  const heroes = banners.filter((b) => b.placement === "HERO" && b.image);
-  // The hero picture that links to this category (or its parent), else the first one.
-  const trail = [slug, ...collection.parents.map((p) => p.slug)];
-  const bannerImage = (
-    heroes.find((b) => trail.some((s) => b.ctaUrl === `/collections/${s}`)) ?? heroes[0]
-  )?.image;
+  // This collection's own product photos; the category picture while it has none.
+  const photos = bannerPictures(scope);
+  const pictures = photos.length ? photos : collection.image ? [collection.image] : [];
 
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pt-6">
         <JsonLd data={breadcrumbJsonLd(crumbs)} />
-        <PageBanner title={collection.title} eyebrow="Shop" image={bannerImage} />
+        <PageBanner title={collection.title} eyebrow={text.eyebrow} pictures={pictures} />
         <div className="mt-4">
           <Breadcrumbs items={crumbs} />
         </div>
@@ -101,10 +106,8 @@ export default async function CollectionPage({
             <ProductGrid products={products} priorityCount={4} />
           ) : (
             <div className="rounded-xl bg-brand-mist p-10 text-center">
-              <p className="font-heading text-2xl text-brand-ink">
-                No products match these filters
-              </p>
-              <p className="mt-2 text-sm">Try removing a filter, or browse everything.</p>
+              <p className="font-heading text-2xl text-brand-ink">{text.emptyTitle}</p>
+              <p className="mt-2 text-sm">{text.emptyText}</p>
               <Link href={basePath} className="btn-solid mt-4">
                 Clear filters
               </Link>

@@ -174,3 +174,14 @@ The owner supplied 73 photos (hoodies, tracksuits, jackets, tops, sportswear, wo
 - **Menu:** Best Sellers and Sale are switched off in Settings (nothing real to show). The home page shows "Featured products" instead.
 - **Pages:** unedited Size Guide, About and Contact text was rewritten. Size charts are listed only when a visible product uses them. `prisma/seed.ts` still contains the old jeans sample data.
 - **Animations:** scroll entrances (fade, slide, zoom, bounce), hero slow zoom with staggered text and 5 second slides, product slider, hover lift, image zoom and button shrink. All are disabled for visitors who prefer reduced motion; moving sliders have pause buttons.
+
+## Website content editable in admin (2026-12-01)
+
+The owner asked for everything on the website to be controlled from the admin panel.
+
+- **Admin → Website content** (admins and staff) edits storefront text, pictures, links, menu and home sections, including switching sections off, adding or reordering menu links and cards, and resetting to defaults.
+- Fields are declared once in `src/features/content/site-content.ts`; the admin form, validation and defaults come from it. Only changed values are stored, in the new `Settings.content` JSON column (migration `20261201180000_site_content`, additive).
+- Links must start with `/`, `https://`, `mailto:` or `tel:`; pictures must be Cloudinary uploads. No HTML is accepted.
+- Built-in pages without a saved copy (such as FAQs) are created when the Pages list is opened.
+- **Still fixed in code:** basket, checkout and order screens, form error messages, filter, sort and size selector labels, stock messages and badges, delivery wording on product pages, order emails, colours and fonts.
+- Collection page banners show up to three photos of that collection's own products (the category picture while it has none), so new categories need no banner of their own. Information, search and basket pages keep the background picture.

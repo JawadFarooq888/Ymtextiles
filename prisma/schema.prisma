@@ -274,6 +274,8 @@ model Settings {
   // Search engines
   seoTitle              String   @default("YM Textiles | Jeans for Men, Women & Kids")
   seoDescription        String   @default("Jeans for men, women and kids in every fit: skinny, slim, straight and wide leg. Find your waist and length. UK delivery.")
+  // Storefront text and pictures changed in Admin -> Website content; null = defaults.
+  content               Json?
   // Header menu shortcuts
   menuShowNewIn         Boolean  @default(true)
   menuShowBestSellers   Boolean  @default(true)

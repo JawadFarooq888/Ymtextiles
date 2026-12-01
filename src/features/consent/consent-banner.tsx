@@ -10,7 +10,7 @@ import { useConsent } from "@/features/consent/store";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 /** Asks once; both choices are equally easy, as the ICO requires. */
-export function ConsentBanner() {
+export function ConsentBanner({ title, text }: { title: string; text: string }) {
   const hydrated = useHydrated();
   const { choice, bannerOpen, decide } = useConsent();
   const show = hydrated && (choice === null || bannerOpen);
@@ -30,10 +30,9 @@ export function ConsentBanner() {
       aria-label="Cookie choices"
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border bg-card p-5 shadow-xl outline-none md:bottom-6"
     >
-      <p className="font-heading text-xl font-semibold text-brand-ink">Cookies</p>
+      <p className="font-heading text-xl font-semibold text-brand-ink">{title}</p>
       <p className="mt-1 text-sm">
-        We use essential storage to run the shop (for example your basket). With your permission we
-        also use analytics cookies to see which pages are useful. See our{" "}
+        {text} See our{" "}
         <Link href="/pages/cookie-policy" className="text-primary underline underline-offset-4">
           cookie policy
         </Link>

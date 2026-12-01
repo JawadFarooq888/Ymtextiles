@@ -12,10 +12,10 @@ interface ImageUploadFieldProps {
   id: string;
   value: string;
   onChange: (url: string) => void;
-  folder: "categories" | "banners";
+  folder: "categories" | "banners" | "content";
 }
 
-/** Single image upload (categories, banners). Stores the Cloudinary URL. */
+/** Single image upload (categories, banners, website content). Stores the Cloudinary URL. */
 export function ImageUploadField({ id, value, onChange, folder }: ImageUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);

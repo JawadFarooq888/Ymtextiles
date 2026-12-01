@@ -1,22 +1,25 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import { getPage } from "@/features/content/queries";
 
 const LEGAL_SLUGS = new Set(["privacy-policy", "terms", "cookie-policy"]);
 
 type PageLink = { slug: string; title: string };
 
-/** Information pages shown in the main menu, in this order. Hidden pages are left out. */
-const MAIN_PAGES = [
-  { slug: "about", label: "About Us" },
-  { slug: "contact", label: "Contact us" },
-  { slug: "faqs", label: "FAQs" },
-];
+/** Drop links that point to a page the owner has hidden. */
+export async function onlyVisible<T extends { href: string }>(items: T[]): Promise<T[]> {
+  const visible = await Promise.all(
+    items.map(async (item) => {
+      const slug = /^\/pages\/([a-z0-9-]+)$/.exec(item.href)?.[1];
+      return slug ? !!(await getPage(slug)) : true;
+    }),
+  );
+  return items.filter((_, i) => visible[i]);
+}
 
+/** The menu links after "Shop", set in Admin → Website content. */
 export async function mainPageLinks() {
-  const pages = await Promise.all(MAIN_PAGES.map((p) => getPage(p.slug)));
-  return MAIN_PAGES.filter((_, i) => pages[i]).map((p) => ({
-    label: p.label,
-    href: `/pages/${p.slug}`,
-  }));
+  const content = await getSiteContent();
+  return onlyVisible(content.header.menuLinks);
 }
 
 /** Help/information pages (everything except the legal ones), in admin order. */

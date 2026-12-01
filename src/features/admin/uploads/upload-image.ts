@@ -10,7 +10,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
 /** Upload one image straight from the browser to Cloudinary using a server-issued signature. */
 export async function uploadImage(
   file: File,
-  folder: "products" | "categories" | "banners",
+  folder: "products" | "categories" | "banners" | "content",
 ): Promise<UploadedImage> {
   if (!file.type.startsWith("image/")) throw new Error(`${file.name} is not an image`);
   if (file.size > MAX_BYTES) throw new Error(`${file.name} is larger than 10 MB`);

@@ -10,11 +10,13 @@ export function ProductMeta({
   url,
   categories,
   tags,
+  showShare,
 }: {
   name: string;
   url: string;
   categories: { name: string; slug: string }[];
   tags: string[];
+  showShare: boolean;
 }) {
   const link = encodeURIComponent(url);
   const text = encodeURIComponent(`${name} ${url}`);
@@ -36,7 +38,7 @@ export function ProductMeta({
         ))}
       </p>
       {tags.length ? <p>Tags {tags.join(", ")}</p> : null}
-      <ul className="mt-2 flex flex-wrap gap-3">
+      <ul className={showShare ? "mt-2 flex flex-wrap gap-3" : "hidden"}>
         <li>
           <a
             href={`https://www.facebook.com/sharer/sharer.php?u=${link}`}

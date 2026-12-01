@@ -61,7 +61,12 @@ export function SizeChartForm({ initial }: { initial: SizeChartFormValues }) {
       noValidate
     >
       <div className="grid gap-4 md:grid-cols-2">
-        <Field label="Name" htmlFor="sc-name" error={errors.name?.message} hint="e.g. Men's jeans">
+        <Field
+          label="Name"
+          htmlFor="sc-name"
+          error={errors.name?.message}
+          hint="e.g. Men's hoodies"
+        >
           <Input
             id="sc-name"
             {...register("name")}

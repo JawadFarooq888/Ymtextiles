@@ -1,3 +1,4 @@
+import { getSiteContent } from "@/features/content/get-site-content";
 import Image from "next/image";
 import Link from "next/link";
 import type { CatalogProduct, NavCategory } from "@/features/catalog/types";
@@ -11,10 +12,12 @@ import { percentOff } from "@/lib/money";
 export function ProductCard({
   product,
   categoryName,
+  buttonLabel,
   priority = false,
 }: {
   product: CatalogProduct;
   categoryName?: string;
+  buttonLabel: string;
   priority?: boolean;
 }) {
   const [first, second] = product.images;
@@ -94,7 +97,7 @@ export function ProductCard({
           ) : null}
           {/* Looks like a button; the whole card is the link. */}
           <span aria-hidden className="mt-auto pt-2">
-            <span className="btn-accent min-h-10 px-5 text-sm">View options</span>
+            <span className="btn-accent min-h-10 px-5 text-sm">{buttonLabel}</span>
           </span>
         </div>
       </Link>
@@ -113,7 +116,8 @@ export async function ProductGrid({
   products: CatalogProduct[];
   priorityCount?: number;
 }) {
-  const names = new Map(categoryNames(await getCategoryTree()));
+  const [tree, content] = await Promise.all([getCategoryTree(), getSiteContent()]);
+  const names = new Map(categoryNames(tree));
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
       {products.map((p, i) => (
@@ -121,6 +125,7 @@ export async function ProductGrid({
           <ProductCard
             product={p}
             categoryName={names.get(p.categoryId)}
+            buttonLabel={content.product.cardButton}
             priority={i < priorityCount}
           />
         </li>
