@@ -3,6 +3,7 @@ import { MailIcon, MapPinIcon, MessageCircleIcon } from "lucide-react";
 import { ContactForm } from "@/features/contact/contact-form";
 import { MapPanel } from "@/features/contact/map-panel";
 import { buildWhatsAppUrl } from "@/features/whatsapp/url";
+import { animate } from "@/features/motion/animate";
 import { formatPhone } from "@/lib/uk";
 import { filledIn } from "@/lib/utils";
 
@@ -11,7 +12,7 @@ export function ContactSection({ settings }: { settings: Settings }) {
   const address = filledIn(settings.businessAddress);
   return (
     <div className="grid gap-10 lg:grid-cols-2">
-      <div className="flex flex-col gap-5">
+      <div {...animate("left")} className="flex flex-col gap-5">
         <ul className="grid gap-3 text-brand-ink">
           <li>
             <a
@@ -47,7 +48,7 @@ export function ContactSection({ settings }: { settings: Settings }) {
         </ul>
         {address ? <MapPanel address={address} storeName={settings.storeName} /> : null}
       </div>
-      <section aria-labelledby="send-message">
+      <section {...animate("right")} aria-labelledby="send-message">
         <h2 id="send-message" className="mb-4 text-center text-2xl text-brand-azure-dark">
           Send us a Message
         </h2>

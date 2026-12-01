@@ -4,6 +4,7 @@ import { SiteFooter } from "@/features/layout/site-footer";
 import { SiteHeader } from "@/features/layout/site-header";
 import { FloatingWhatsApp } from "@/features/whatsapp/floating-whatsapp";
 import { getSettings } from "@/lib/settings";
+import { ScrollReveal } from "@/features/motion/scroll-reveal";
 import { ConsentBanner, ConsentedAnalytics } from "@/features/consent/consent-banner";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
@@ -12,7 +13,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
     // The storefront reads in a serif face; forms and long copy switch to the sans.
     <div className="font-serif [&_form]:font-sans">
       <SiteHeader />
-      <main id="main" className="min-h-[60vh] pb-16 md:pb-0">
+      <main id="main" className="min-h-[60vh] overflow-x-clip pb-16 md:pb-0">
         {children}
       </main>
       <SiteFooter />
@@ -23,6 +24,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       />
       <Toaster position="top-center" />
       <ConsentBanner />
+      <ScrollReveal />
       <ConsentedAnalytics />
     </div>
   );

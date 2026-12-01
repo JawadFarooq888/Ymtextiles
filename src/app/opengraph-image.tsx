@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 // Default image when the site or a page without its own photo is shared (WhatsApp, Facebook...).
-export const alt = "YM Textiles: jeans for men, women and kids, stocked in the UK";
+export const alt = "YM Textiles: hoodies, jackets, tracksuits and work wear, stocked in the UK";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,7 +22,7 @@ export default function OpenGraphImage() {
     >
       <div style={{ fontSize: 96, letterSpacing: 24 }}>YM TEXTILES</div>
       <div style={{ marginTop: 24, fontSize: 36, color: "#e3ecf9" }}>
-        Jeans for men, women and kids
+        Clothing for work, sport and every day
       </div>
       <div
         style={{
@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
           fontSize: 28,
         }}
       >
-        Skinny · Slim · Straight · Wide leg
+        Hoodies · Jackets · Tracksuits · Work wear
       </div>
     </div>,
     size,

@@ -103,7 +103,10 @@ export function DesktopNav({ shop, links }: { shop: MenuItem[]; links: NavLink[]
             <ChevronDownIcon className={cn("size-4 transition", open && "rotate-180")} />
           </button>
           {open ? (
-            <ul className="absolute top-full left-0 z-50 w-64 border-t-2 border-primary bg-white py-1 shadow-xl">
+            <ul
+              data-animate="up"
+              className="anim-load absolute top-full left-0 z-50 w-64 border-t-2 border-primary bg-white py-1 shadow-xl [--duration:0.25s]"
+            >
               {shop.map((item) => {
                 const hasChildren = item.children.length > 0;
                 const expanded = flyout === item.label;
@@ -137,7 +140,10 @@ export function DesktopNav({ shop, links }: { shop: MenuItem[]; links: NavLink[]
                       ) : null}
                     </div>
                     {hasChildren && expanded ? (
-                      <ul className="absolute top-0 left-full w-60 border-t-2 border-primary bg-white py-1 shadow-xl">
+                      <ul
+                        data-animate="fade"
+                        className="anim-load absolute top-0 left-full w-60 border-t-2 border-primary bg-white py-1 shadow-xl [--duration:0.25s]"
+                      >
                         <li>
                           <Link
                             href={item.href}

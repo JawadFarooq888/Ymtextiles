@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { chooseJeans } from "./helpers";
+import { chooseOptions } from "./helpers";
 
 /**
  * Accessibility checks from the point of view of a screen-reader / keyboard-only user,
@@ -10,9 +10,9 @@ import { chooseJeans } from "./helpers";
 
 const PAGES = [
   "/",
-  "/collections/women",
-  "/products/sample-mens-slim-jeans",
-  "/search?q=slim",
+  "/collections/jackets",
+  "/products/sample-pullover-hoodie",
+  "/search?q=hoodie",
   "/pages/size-guide",
   "/pages/delivery-returns",
   "/pages/faqs",
@@ -60,7 +60,7 @@ test.describe("mobile, screen reader", () => {
   });
 
   test("product cards read as one clear link", async ({ page }) => {
-    await page.goto("/collections/sale");
+    await page.goto("/collections/all");
     const link = page.getByRole("article").first().getByRole("link");
     const name = (await link.getAttribute("aria-label")) ?? (await link.innerText());
     // The product name should be announced once, not twice (image alt + heading).
@@ -69,7 +69,7 @@ test.describe("mobile, screen reader", () => {
     expect(accessible.split(productName).length - 1, name).toBe(1);
     // Name first, then price, then offers.
     await expect(link).toHaveAccessibleName(
-      new RegExp(String.raw`^${productName} Sale price £[\d.]+ Was £[\d.]+ \d+% off$`),
+      new RegExp(String.raw`^${productName} £[\d.]+( New in)?$`),
     );
   });
 
@@ -87,11 +87,10 @@ test.describe("mobile, screen reader", () => {
     await expect(menuButton).toBeFocused();
   });
 
-  test("wash, waist and length groups are named for screen readers", async ({ page }) => {
-    await page.goto("/products/sample-mens-slim-jeans");
-    await expect(page.getByRole("group", { name: /^Wash:/ })).toBeVisible();
-    await expect(page.getByRole("group", { name: /^Waist:/ })).toBeVisible();
-    await expect(page.getByRole("group", { name: /^Length:/ })).toBeVisible();
+  test("colour, size and quantity groups are named for screen readers", async ({ page }) => {
+    await page.goto("/products/sample-pullover-hoodie");
+    await expect(page.getByRole("group", { name: /^Colour:/ })).toBeVisible();
+    await expect(page.getByRole("group", { name: /^Size:/ })).toBeVisible();
     await expect(page.getByRole("group", { name: "Quantity" })).toBeVisible();
   });
 });
@@ -111,18 +110,17 @@ test.describe("desktop, keyboard only", () => {
   });
 
   test("buy a product using only the keyboard", async ({ page }) => {
-    await page.goto("/products/sample-mens-slim-jeans");
+    await page.goto("/products/sample-pullover-hoodie");
 
-    // Choose wash, waist and length with the Space key.
+    // Choose colour and size with the Space key.
     const press = async (group: RegExp, selector: string) => {
       const option = page.getByRole("group", { name: group }).locator(selector).first();
       await option.focus();
       await page.keyboard.press("Space");
       await expect(option).toHaveAttribute("aria-pressed", "true");
     };
-    await press(/^Wash:/, 'button:not([aria-label*="sold out"])');
-    await press(/^Waist:/, "button[aria-pressed]:not([disabled])");
-    await press(/^Length:/, "button[aria-pressed]:not([disabled])");
+    await press(/^Colour:/, 'button:not([aria-label*="sold out"])');
+    await press(/^Size:/, "button[aria-pressed]:not([disabled])");
     // Stock status is in a live region so it is announced.
     await expect(
       page.locator('[aria-live="polite"]').filter({ hasText: /In stock|Only \d+ left/ }),
@@ -141,7 +139,7 @@ test.describe("desktop, keyboard only", () => {
   });
 
   test("clicking Order on WhatsApp too early explains why, in an alert", async ({ page }) => {
-    await page.goto("/products/sample-mens-slim-jeans");
+    await page.goto("/products/sample-pullover-hoodie");
     const button = page.getByRole("button", { name: "Order on WhatsApp" });
     await button.focus();
     await page.keyboard.press("Enter");
@@ -154,8 +152,8 @@ test.describe("desktop, keyboard only", () => {
   test("basket WhatsApp form moves focus to the first error and links errors to fields", async ({
     page,
   }) => {
-    await page.goto("/products/sample-mens-slim-jeans");
-    await chooseJeans(page);
+    await page.goto("/products/sample-pullover-hoodie");
+    await chooseOptions(page);
     await page.getByRole("button", { name: "Add to basket" }).click();
     await page.keyboard.press("Escape");
     await page.goto("/basket");
@@ -181,11 +179,11 @@ test.describe("desktop, keyboard only", () => {
     await shop.focus();
     await page.keyboard.press("Enter");
     await expect(shop).toHaveAttribute("aria-expanded", "true");
-    const men = page.getByRole("button", { name: "Show Men sub-categories" });
-    await men.focus();
+    const jackets = page.getByRole("button", { name: "Show Jackets sub-categories" });
+    await jackets.focus();
     await page.keyboard.press("Enter");
-    await expect(men).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("link", { name: "Shop all Men" })).toBeVisible();
+    await expect(jackets).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("link", { name: "Shop all Jackets" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(shop).toHaveAttribute("aria-expanded", "false");
     await expect(shop).toBeFocused();

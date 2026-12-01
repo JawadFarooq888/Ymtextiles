@@ -1,21 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ActivityIcon,
   ArrowRightIcon,
-  BabyIcon,
+  LayersIcon,
   MessageCircleIcon,
   PlaneIcon,
   RulerIcon,
   ShirtIcon,
   StoreIcon,
-  TagIcon,
 } from "lucide-react";
 import type { NavCategory } from "@/features/catalog/types";
 import type { FacetOptions } from "@/features/catalog/filters";
+import { animate } from "@/features/motion/animate";
 import { cloudinaryUrl } from "@/lib/image";
 
 const WHY_ICONS = [PlaneIcon, StoreIcon, RulerIcon, MessageCircleIcon];
-const CARD_ICONS = [ShirtIcon, TagIcon, BabyIcon];
+const CARD_ICONS = [ShirtIcon, ActivityIcon, LayersIcon];
 
 const NAVY_FILL = "bg-[linear-gradient(120deg,#055cb4,#0b1b33_75%)]";
 
@@ -39,13 +40,12 @@ export function CategoryCards({
         return (
           <li
             key={c.id}
-            className="flex flex-col items-center rounded-xl bg-brand-mist p-7 text-center shadow-lg"
+            {...animate("up", i * 200)}
+            className="hover-lift flex flex-col items-center rounded-xl bg-brand-mist p-7 text-center shadow-lg"
           >
             <Icon className="size-12 stroke-1 text-[#243b7a]" aria-hidden />
             <h2 className="mt-4 text-2xl">{c.name}</h2>
-            <p className="mt-2 text-sm">
-              {c.description ?? "Every fit and wash, in your waist and length."}
-            </p>
+            <p className="mt-2 text-sm">{c.description ?? "Browse every colour and size."}</p>
             <Link
               href={`/collections/${c.slug}`}
               className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-brand-ink hover:text-primary"
@@ -76,32 +76,35 @@ export function Intro({
 }) {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-20 md:grid-cols-2">
-      <div>
+      <div {...animate("bounce-left")}>
         <p className="eyebrow">{storeName}</p>
         <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-          Your fit, your wash, your exact size.
+          Your style, your colour, your size.
         </h2>
         <p className="mt-5 max-w-md">
-          {tagline} Choose your fit, wash, waist and length, then order online or on WhatsApp.
+          {tagline} Choose your colour and size, then order online or on WhatsApp.
         </p>
         <Link href={aboutHref} className="btn-accent mt-7">
           Discover more
         </Link>
       </div>
-      <div className="relative pb-16 md:pl-6">
-        <div className={`relative aspect-[4/3] overflow-hidden rounded-xl ${NAVY_FILL}`}>
+      <div {...animate("right")} className="relative pb-16 md:pl-6">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white shadow-lg">
           {image ? (
             <Image
               src={cloudinaryUrl(image, 900)}
               alt=""
               fill
               sizes="(min-width: 768px) 45vw, 100vw"
-              className="object-cover"
+              className="object-contain p-4"
             />
           ) : null}
         </div>
         {highlight ? (
-          <div className="absolute bottom-0 left-4 max-w-64 rounded-xl bg-white p-5 text-center shadow-xl md:left-0">
+          <div
+            {...animate("up", 400)}
+            className="absolute bottom-0 left-4 max-w-64 rounded-xl bg-white p-5 text-center shadow-xl md:left-0"
+          >
             <StoreIcon className="mx-auto size-8 stroke-1 text-[#243b7a]" aria-hidden />
             <p className="mt-2 font-heading text-xl text-brand-ink">{highlight.title}</p>
             <p className="mt-1 text-sm">{highlight.text}</p>
@@ -117,12 +120,16 @@ export function CategoryTiles({ categories }: { categories: NavCategory[] }) {
   if (!categories.length) return null;
   return (
     <section className="mx-auto max-w-6xl px-4 pt-20 text-center" aria-labelledby="our-categories">
-      <h2 id="our-categories" className="mb-8 text-3xl md:text-4xl">
+      <h2 id="our-categories" {...animate("down")} className="mb-8 text-3xl md:text-4xl">
         Our Categories
       </h2>
       <ul className="flex flex-wrap justify-center gap-4">
-        {categories.slice(0, 10).map((c) => (
-          <li key={c.id} className="w-[calc(50%-0.5rem)] sm:w-48 lg:w-52">
+        {categories.slice(0, 10).map((c, i) => (
+          <li
+            key={c.id}
+            {...animate("zoom", (i % 5) * 100)}
+            className="w-[calc(50%-0.5rem)] sm:w-48 lg:w-52"
+          >
             <Link href={`/collections/${c.slug}`} className="group block rounded-xl">
               <div className={`relative aspect-square overflow-hidden rounded-xl ${NAVY_FILL}`}>
                 {c.image ? (
@@ -165,7 +172,8 @@ export function ImageBand({
   return (
     <section className="mx-auto max-w-6xl px-4 pt-20">
       <div
-        className={`relative flex min-h-80 items-center justify-center overflow-hidden rounded-xl px-6 py-14 text-center ${NAVY_FILL}`}
+        {...animate("fade")}
+        className={`relative flex min-h-80 items-center justify-center overflow-hidden rounded-xl px-6 py-14 text-center md:justify-start md:px-12 md:text-left ${NAVY_FILL}`}
       >
         {image ? (
           <>
@@ -176,10 +184,10 @@ export function ImageBand({
               sizes="(min-width: 1152px) 1120px, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-brand-navy/75" />
+            <div className="absolute inset-0 bg-brand-navy/80 md:bg-transparent md:bg-gradient-to-r md:from-brand-navy md:via-brand-navy/70 md:to-transparent" />
           </>
         ) : null}
-        <div className="relative max-w-xl text-white">
+        <div {...animate("up", 200)} className="relative max-w-md text-white">
           {eyebrow ? (
             <p className="mb-3 font-sans text-xs font-bold tracking-[0.12em] uppercase">
               {eyebrow}
@@ -205,7 +213,9 @@ export function WhyUs({
 }) {
   return (
     <section className="mx-auto max-w-6xl px-4 pt-20 text-center" aria-labelledby="why-us">
-      <p className="eyebrow">Why choose us</p>
+      <p {...animate("fade")} className="eyebrow">
+        Why choose us
+      </p>
       <h2 id="why-us" className="mt-2 text-3xl md:text-4xl">
         Why {storeName}
       </h2>
@@ -213,7 +223,11 @@ export function WhyUs({
         {points.map(({ title, text }, i) => {
           const Icon = WHY_ICONS[i] ?? MessageCircleIcon;
           return (
-            <li key={title} className="rounded-xl bg-brand-mist p-6">
+            <li
+              key={title}
+              {...animate("up", i * 200)}
+              className="hover-lift rounded-xl bg-brand-mist p-6"
+            >
               <Icon className="mx-auto size-10 stroke-1 text-brand-azure-dark" aria-hidden />
               <h3 className="mt-4 text-xl font-bold">{title}</h3>
               <p className="mt-1 text-sm">{text}</p>
@@ -226,39 +240,46 @@ export function WhyUs({
 }
 
 /** A product picture with four numbered notes around it, built from what is in the catalogue. */
-export function ChooseGuide({ facets, image }: { facets: FacetOptions; image: string | null }) {
-  const range = (values: number[]) =>
-    values.length > 1 ? `${Math.min(...values)} to ${Math.max(...values)}` : `${values[0] ?? ""}`;
+export function ChooseGuide({
+  categories,
+  facets,
+  image,
+}: {
+  categories: NavCategory[];
+  facets: FacetOptions;
+  image: string | null;
+}) {
   const list = (values: string[]) => values.join(", ");
+  const sizes = facets.otherSizes.map((s) => s.label);
 
   const notes = [
     {
-      title: "Choose your fit",
-      text: facets.fits.length
-        ? `Shop by fit: ${list(facets.fits)}.`
-        : "Pick the shape you like to wear.",
+      title: "Pick a category",
+      text: categories.length
+        ? `Shop ${list(categories.map((c) => c.name))}.`
+        : "Start with the kind of clothing you need.",
     },
     {
-      title: "Choose your wash",
+      title: "Choose your colour",
       text: facets.colours.length
-        ? `Available washes: ${list(facets.colours.map((c) => c.name))}.`
-        : "Pick the shade of denim you prefer.",
+        ? `${facets.colours.length} colours to filter by. Photos change with the colour you pick.`
+        : "Pick the colour you like.",
     },
     {
-      title: "Waist and length",
-      text:
-        facets.waists.length && facets.lengths.length
-          ? `Waist ${range(facets.waists)} and length ${range(facets.lengths)} inches, chosen separately.`
-          : "Choose your waist and length separately.",
+      title: "Select your size",
+      text: sizes.length ? `Sizes listed: ${list(sizes)}.` : "Choose the size that fits you.",
     },
     {
-      title: "Check the size chart",
-      text: "Measurements in inches and centimetres help you order the right pair.",
+      title: "Ask before you order",
+      text: "Unsure about size or colour? Message us on WhatsApp.",
     },
   ];
 
   const note = (i: number) => (
-    <li className="rounded-xl bg-white p-5 shadow-sm">
+    <li
+      {...animate(i < 2 ? "left" : "right", (i % 2) * 200)}
+      className="hover-lift rounded-xl bg-white p-5 shadow-sm"
+    >
       <h3 className="text-xl font-bold">
         {String(i + 1).padStart(2, "0")}. {notes[i].title}
       </h3>
@@ -272,11 +293,9 @@ export function ChooseGuide({ facets, image }: { facets: FacetOptions; image: st
         <div className="text-center">
           <p className="eyebrow">How to choose</p>
           <h2 id="choose-guide" className="mt-2 text-3xl md:text-4xl">
-            Jeans That Fit You
+            Find Your Style
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl">
-            Four quick steps to a pair that is right for you.
-          </p>
+          <p className="mx-auto mt-3 max-w-2xl">Four quick steps to the right piece for you.</p>
         </div>
         <div className="mt-10 grid items-center gap-6 lg:grid-cols-[1fr_1.1fr_1fr]">
           <ol className="grid gap-6">
@@ -284,7 +303,8 @@ export function ChooseGuide({ facets, image }: { facets: FacetOptions; image: st
             {note(1)}
           </ol>
           <div
-            className={`relative order-first mx-auto aspect-[3/4] w-full max-w-xs overflow-hidden rounded-xl lg:order-none ${NAVY_FILL}`}
+            {...animate("zoom")}
+            className="relative order-first mx-auto aspect-[3/4] w-full max-w-xs overflow-hidden rounded-xl bg-white shadow-sm lg:order-none"
           >
             {image ? (
               <Image
@@ -292,7 +312,7 @@ export function ChooseGuide({ facets, image }: { facets: FacetOptions; image: st
                 alt=""
                 fill
                 sizes="320px"
-                className="object-cover"
+                className="object-contain p-3"
               />
             ) : null}
           </div>
@@ -308,26 +328,5 @@ export function ChooseGuide({ facets, image }: { facets: FacetOptions; image: st
         </div>
       </div>
     </section>
-  );
-}
-
-/** Wash colour tiles that open the shop filtered to that wash. */
-export function WashTiles({ colours }: { colours: FacetOptions["colours"] }) {
-  return (
-    <ul className="grid grid-cols-2 gap-3">
-      {colours.slice(0, 6).map((c) => (
-        <li key={c.id}>
-          <Link
-            href={`/collections/all?colour=${c.id}`}
-            className="group relative flex aspect-[3/2] items-end overflow-hidden rounded-xl p-3 shadow-sm"
-            style={{ backgroundColor: c.hex }}
-          >
-            <span className="rounded-lg bg-white px-3 py-1 text-sm text-brand-ink group-hover:text-primary">
-              {c.name}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }

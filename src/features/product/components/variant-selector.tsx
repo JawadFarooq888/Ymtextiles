@@ -46,7 +46,7 @@ export function VariantSelector({
     <div className="grid gap-6">
       <fieldset>
         <legend className="mb-3 text-sm">
-          <span className="font-medium text-brand-ink">Wash:</span>{" "}
+          <span className="font-medium text-brand-ink">Colour:</span>{" "}
           {selectedColour?.name ?? "Please choose"}
         </legend>
         <div className="flex flex-wrap gap-2">

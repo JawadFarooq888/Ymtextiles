@@ -120,7 +120,7 @@ export function SizeChartDialog({
         <DialogHeader>
           <DialogTitle className="font-heading text-2xl">{name}</DialogTitle>
           <DialogDescription>
-            Measurements of the jeans, laid flat. Compare with a pair that fits you well.
+            Garment measurements, laid flat. Compare with something that fits you well.
           </DialogDescription>
         </DialogHeader>
         <SizeChartTable chart={chart} notes={notes} name={name} />

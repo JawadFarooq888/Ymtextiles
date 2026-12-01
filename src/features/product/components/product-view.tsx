@@ -73,7 +73,7 @@ export function ProductView({
         colourId={selection.colourId}
         productName={product.name}
       />
-      <div>
+      <div data-animate="right" className="anim-load">
         {header}
         <div className="mt-5 border-t pt-5">
           {variant?.priceOverride != null ? (

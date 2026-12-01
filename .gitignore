@@ -49,3 +49,6 @@ next-env.d.ts
 /playwright/.cache/
 
 /.audit/
+
+# catalogue backups from scripts/import-catalogue.ts
+/backups/

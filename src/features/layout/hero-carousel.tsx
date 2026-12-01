@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "lucide-react";
+import { animate } from "@/features/motion/animate";
 import { cloudinaryUrl } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
@@ -16,13 +17,15 @@ export interface HeroSlide {
   ctaUrl: string | null;
 }
 
-const INTERVAL_MS = 6000;
+const INTERVAL_MS = 5000;
 
 /** Accessible carousel: scroll-snap for swipe, auto-advance with a pause button, respects reduced motion. */
 export function HeroCarousel({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [held, setHeld] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const goTo = useCallback(
     (i: number) => {
@@ -34,15 +37,18 @@ export function HeroCarousel({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow
     [slides.length],
   );
 
+  // The zoom starts after the first paint so that there is something to move from.
+  useEffect(() => setMounted(true), []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
 
   useEffect(() => {
-    if (!playing || slides.length < 2) return;
+    if (!playing || held || slides.length < 2) return;
     const t = setInterval(() => goTo(index + 1), INTERVAL_MS);
     return () => clearInterval(t);
-  }, [playing, index, goTo, slides.length]);
+  }, [playing, held, index, goTo, slides.length]);
 
   function onScroll() {
     const track = trackRef.current;
@@ -51,57 +57,86 @@ export function HeroCarousel({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow
   }
 
   return (
-    <section aria-roledescription="carousel" aria-label="Featured" className="relative">
+    <section
+      aria-roledescription="carousel"
+      aria-label="Featured"
+      className="relative"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+    >
       <div
         ref={trackRef}
         onScroll={onScroll}
         className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden"
       >
-        {slides.map((s, i) => (
-          <div
-            key={s.id}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${slides.length}`}
-            className="relative flex h-[78svh] max-h-[760px] min-h-[540px] w-full shrink-0 snap-start items-center bg-brand-navy"
-          >
-            {s.image ? (
-              <Image
-                src={cloudinaryUrl(s.image, 1920)}
-                alt=""
-                fill
-                priority={i === 0}
-                sizes="100vw"
-                className="object-cover"
-              />
-            ) : (
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#0a7fe0,#055cb4_55%,#0b1b33)]" />
-            )}
-            <div className="absolute inset-0 bg-black/55 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/50 md:to-black/10" />
-            <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 text-center text-white md:text-left">
-              <p className="mb-5 font-sans text-sm font-bold tracking-[0.12em] uppercase">
-                {eyebrow}
-              </p>
-              <h2 className="mx-auto max-w-2xl font-serif text-5xl leading-[1.2] text-white md:mx-0 md:text-6xl">
-                {s.title}
-              </h2>
-              {s.subtitle ? (
-                <p className="mx-auto mt-6 max-w-xl font-sans text-base text-white/95 md:mx-0 md:text-lg">
-                  {s.subtitle}
-                </p>
-              ) : null}
-              {s.ctaText && s.ctaUrl ? (
-                <Link
-                  href={s.ctaUrl}
-                  tabIndex={i === index ? 0 : -1}
-                  className="btn-accent mt-7 min-w-52"
+        {slides.map((s, i) => {
+          const live = i === index && "anim-load";
+          return (
+            <div
+              key={s.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${slides.length}`}
+              className="relative flex h-[78svh] max-h-[760px] min-h-[540px] w-full shrink-0 snap-start items-center overflow-hidden bg-brand-navy"
+            >
+              {s.image ? (
+                <Image
+                  src={cloudinaryUrl(s.image, 1920)}
+                  alt=""
+                  fill
+                  priority={i === 0}
+                  sizes="100vw"
+                  className={cn("ken-burns object-cover", mounted && i === index && "scale-110")}
+                />
+              ) : (
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#0a7fe0,#055cb4_55%,#0b1b33)]" />
+              )}
+              <div className="absolute inset-0 bg-black/55 md:bg-transparent md:bg-gradient-to-r md:from-black/70 md:via-black/25 md:to-transparent" />
+              <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 text-center text-white md:text-left">
+                <p
+                  {...animate("down")}
+                  className={cn(
+                    "mb-5 font-sans text-sm font-bold tracking-[0.12em] uppercase",
+                    live,
+                  )}
                 >
-                  {s.ctaText}
-                </Link>
-              ) : null}
+                  {eyebrow}
+                </p>
+                <h2
+                  {...animate("up", 150)}
+                  className={cn(
+                    "mx-auto max-w-[34rem] font-serif text-5xl leading-[1.2] text-white md:mx-0 md:text-6xl",
+                    live,
+                  )}
+                >
+                  {s.title}
+                </h2>
+                {s.subtitle ? (
+                  <p
+                    {...animate("up", 350)}
+                    className={cn(
+                      "mx-auto mt-6 max-w-xl font-sans text-base text-white/95 md:mx-0 md:text-lg",
+                      live,
+                    )}
+                  >
+                    {s.subtitle}
+                  </p>
+                ) : null}
+                {s.ctaText && s.ctaUrl ? (
+                  <div {...animate("up", 550)} className={cn("mt-7", live)}>
+                    <Link
+                      href={s.ctaUrl}
+                      tabIndex={i === index ? 0 : -1}
+                      className="btn-accent min-w-52"
+                    >
+                      {s.ctaText}
+                    </Link>
+                  </div>
+                ) : null}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {slides.length > 1 ? (

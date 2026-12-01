@@ -4,6 +4,7 @@ import type { CatalogProduct, NavCategory } from "@/features/catalog/types";
 import { Price } from "@/features/catalog/components/price";
 import { ImagePlaceholder } from "@/features/catalog/components/image-placeholder";
 import { getCategoryTree } from "@/features/catalog/queries";
+import { animate } from "@/features/motion/animate";
 import { cloudinaryUrl } from "@/lib/image";
 import { percentOff } from "@/lib/money";
 
@@ -25,8 +26,8 @@ export function ProductCard({
         href={`/products/${product.slug}`}
         className="flex h-full flex-col rounded-xl text-center focus-visible:outline-2"
       >
-        <div className="rounded-xl bg-white p-2 shadow-sm transition group-hover:shadow-lg">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-secondary">
+        <div className="hover-lift rounded-xl bg-white p-2 shadow-sm">
+          <div className="relative aspect-square overflow-hidden rounded-lg bg-white">
             {first ? (
               <>
                 <Image
@@ -35,7 +36,7 @@ export function ProductCard({
                   fill
                   priority={priority}
                   sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                  className="object-contain transition duration-500 group-hover:scale-110"
                 />
                 {second ? (
                   <Image
@@ -43,7 +44,7 @@ export function ProductCard({
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
-                    className="object-cover opacity-0 transition duration-500 group-hover:opacity-100"
+                    className="bg-white object-contain opacity-0 transition duration-500 group-hover:opacity-100"
                   />
                 ) : null}
               </>
@@ -116,7 +117,7 @@ export async function ProductGrid({
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
       {products.map((p, i) => (
-        <li key={p.id}>
+        <li key={p.id} {...animate("up", (i % 4) * 150)}>
           <ProductCard
             product={p}
             categoryName={names.get(p.categoryId)}

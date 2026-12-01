@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: collection.title,
     description:
       collection.description ??
-      `Shop ${collection.title} at YM Textiles. Jeans for men, women and kids, stocked in the UK.`,
+      `Shop ${collection.title} at YM Textiles. Clothing stocked in the UK.`,
     alternates: { canonical: `/collections/${slug}` },
   };
 }
@@ -55,8 +55,12 @@ export default async function CollectionPage({
     ...collection.parents.map((p) => ({ name: p.name, href: `/collections/${p.slug}` })),
     { name: collection.title },
   ];
-  const bannerImage =
-    collection.image ?? banners.find((b) => b.placement === "HERO" && b.image)?.image ?? null;
+  const heroes = banners.filter((b) => b.placement === "HERO" && b.image);
+  // The hero picture that links to this category (or its parent), else the first one.
+  const trail = [slug, ...collection.parents.map((p) => p.slug)];
+  const bannerImage = (
+    heroes.find((b) => trail.some((s) => b.ctaUrl === `/collections/${s}`)) ?? heroes[0]
+  )?.image;
 
   return (
     <>

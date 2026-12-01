@@ -25,7 +25,7 @@ export function BasketLine({
       <Link
         href={`/products/${line.slug}`}
         onClick={onNavigate}
-        className="relative h-28 w-21 shrink-0 overflow-hidden rounded-xl bg-secondary"
+        className="relative h-28 w-21 shrink-0 overflow-hidden rounded-xl bg-white"
       >
         {line.image ? (
           <Image
@@ -33,7 +33,7 @@ export function BasketLine({
             alt=""
             fill
             sizes="84px"
-            className="object-cover"
+            className="object-contain"
           />
         ) : (
           <ImagePlaceholder className="[&>span]:text-xl [&>span:last-child]:hidden" label="" />

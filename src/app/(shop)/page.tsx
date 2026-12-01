@@ -12,9 +12,10 @@ import {
   ChooseGuide,
   ImageBand,
   Intro,
-  WashTiles,
   WhyUs,
 } from "@/features/home/sections";
+import { Showcase } from "@/features/home/showcase";
+import { animate } from "@/features/motion/animate";
 import { HeroCarousel } from "@/features/layout/hero-carousel";
 import { getSettings } from "@/lib/settings";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
@@ -42,9 +43,17 @@ export default async function HomePage() {
     "newest",
   ).slice(0, 4);
   const bestSellers = index.products.filter((p) => p.isBestSeller).slice(0, 4);
+  // Featured products that are not already shown under New arrivals.
+  const featured = index.products
+    .filter((p) => p.isFeatured && !newIn.some((n) => n.id === p.id))
+    .slice(0, 4);
+  // One picture from each product for the sliding row.
+  const showcase = index.products
+    .flatMap((p) => (p.images[0] ? [{ slug: p.slug, name: p.name, image: p.images[0].url }] : []))
+    .slice(0, 16);
   const facets = facetOptions(index.products, index);
   const productImage =
-    [...bestSellers, ...index.products].find((p) => p.images.length)?.images[0]?.url ?? null;
+    [...featured, ...index.products].find((p) => p.images.length)?.images[0]?.url ?? null;
   const faqs = faqPage ? parseFaqs(faqPage.body).slice(0, 5) : [];
   const guides = guidePages.filter((p) => p !== null);
   const points = parseWhyUs(settings.whyUs);
@@ -62,7 +71,7 @@ export default async function HomePage() {
           <p className="font-serif text-5xl">{settings.storeName}</p>
           <p className="mt-3">{settings.footerTagline}</p>
           <Link href="/collections/all" className="btn-accent mt-7">
-            Shop all jeans
+            Shop all products
           </Link>
         </section>
       )}
@@ -80,16 +89,16 @@ export default async function HomePage() {
       <CategoryTiles categories={tree} />
 
       <ImageBand
-        title="Every wash, every fit"
-        text="Browse the full range and filter by waist, length, fit and wash."
+        title="Browse the whole range"
+        text="Filter by size, colour and price to find what you need."
         image={picture(1)}
         href="/collections/all"
-        action="Shop all jeans"
+        action="Shop all products"
       />
 
       <WhyUs storeName={settings.storeName} points={points} />
 
-      <ChooseGuide facets={facets} image={productImage} />
+      <ChooseGuide categories={tree} facets={facets} image={productImage} />
 
       {newIn.length ? (
         <section className="mx-auto max-w-6xl px-4 pt-20" aria-labelledby="new-arrivals">
@@ -105,34 +114,42 @@ export default async function HomePage() {
         </section>
       ) : null}
 
+      {featured.length ? (
+        <section className="mx-auto max-w-6xl px-4 pt-20" aria-labelledby="featured">
+          <SectionHeading id="featured" title="Featured products" href="/collections/all" />
+          <ProductGrid products={featured} />
+        </section>
+      ) : null}
+
       <ImageBand
         eyebrow="About us"
-        title="Denim for the whole family"
+        title="Clothing for work, sport and every day"
         text={settings.footerTagline}
         image={picture(2)}
         href={aboutHref}
         action="Read more"
       />
 
-      {facets.colours.length || faqs.length ? (
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 pt-20 lg:grid-cols-2">
-          {facets.colours.length ? (
-            <section aria-labelledby="shop-by-wash">
-              <h2 id="shop-by-wash" className="mb-6 text-center text-3xl text-brand-azure-dark">
-                Shop by Wash
-              </h2>
-              <WashTiles colours={facets.colours} />
-            </section>
-          ) : null}
-          {faqs.length ? (
-            <section aria-labelledby="home-faqs">
-              <h2 id="home-faqs" className="mb-6 text-center text-3xl text-brand-azure-dark">
-                FAQs
-              </h2>
-              <FaqList faqs={faqs} />
-            </section>
-          ) : null}
-        </div>
+      {showcase.length ? (
+        <section
+          {...animate("right")}
+          className="mx-auto max-w-6xl px-4 pt-20"
+          aria-labelledby="our-collection"
+        >
+          <h2 id="our-collection" className="mb-6 text-center text-3xl text-brand-azure-dark">
+            Our Collection
+          </h2>
+          <Showcase items={showcase} />
+        </section>
+      ) : null}
+
+      {faqs.length ? (
+        <section {...animate("up")} className="mx-auto max-w-3xl px-4 pt-20" aria-labelledby="faqs">
+          <h2 id="faqs" className="mb-6 text-center text-3xl text-brand-azure-dark">
+            FAQs
+          </h2>
+          <FaqList faqs={faqs} />
+        </section>
       ) : null}
 
       {guides.length ? (
@@ -141,10 +158,11 @@ export default async function HomePage() {
             Helpful Guides
           </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {guides.map((p) => (
+            {guides.map((p, i) => (
               <li
                 key={p.slug}
-                className="flex flex-col items-start rounded-xl bg-white p-6 text-left shadow-sm"
+                {...animate("up", i * 200)}
+                className="hover-lift flex flex-col items-start rounded-xl bg-white p-6 text-left shadow-sm"
               >
                 <h3 className="text-xl font-bold">{p.title}</h3>
                 <p className="mt-2 mb-5 text-sm">{p.metaDescription}</p>
@@ -164,7 +182,7 @@ export default async function HomePage() {
 
 function SectionHeading({ id, title, href }: { id: string; title: string; href: string }) {
   return (
-    <div className="mb-8 text-center">
+    <div {...animate("down")} className="mb-8 text-center">
       <h2 id={id} className="text-3xl md:text-4xl">
         {title}
       </h2>

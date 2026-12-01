@@ -68,7 +68,8 @@ function PurchaseActions({
       sku: variant.sku,
       size: variant.size.label,
       colour: variant.colour.name,
-      image: product.image,
+      // The photo of the chosen colour, when there is one.
+      image: product.images.find((i) => i.colourId === variant.colour.id)?.url ?? product.image,
       unitPrice,
       quantity,
       maxQuantity: maxQuantity(variant),

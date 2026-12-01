@@ -164,6 +164,120 @@
   }
 }
 
+/*
+ * Motion: entrance animations on scroll (see features/motion), hover lift and
+ * shrink, and the slow zoom on the hero. All of it is off for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animate] {
+    --anim: ym-fade;
+  }
+  [data-animate="up"] {
+    --anim: ym-fade-up;
+  }
+  [data-animate="down"] {
+    --anim: ym-fade-down;
+  }
+  [data-animate="left"] {
+    --anim: ym-fade-left;
+  }
+  [data-animate="right"] {
+    --anim: ym-fade-right;
+  }
+  [data-animate="zoom"] {
+    --anim: ym-zoom-in;
+  }
+  [data-animate="bounce-left"] {
+    --anim: ym-bounce-left;
+  }
+  [data-reveal="waiting"] {
+    opacity: 0;
+  }
+  /* "backwards" so that hover movement works again once the entrance is over. */
+  [data-reveal="shown"],
+  .anim-load {
+    animation: var(--anim) var(--duration, 0.9s) ease var(--delay, 0ms) backwards;
+  }
+
+  .btn-accent,
+  .btn-solid {
+    transition:
+      background-color 0.2s,
+      scale 0.3s;
+  }
+  .btn-accent:hover,
+  .btn-solid:hover {
+    scale: 0.94;
+  }
+  .hover-lift {
+    transition:
+      translate 0.35s,
+      box-shadow 0.35s;
+  }
+  .hover-lift:hover {
+    translate: 0 -8px;
+    box-shadow: 0 18px 40px rgb(15 23 42 / 0.14);
+  }
+  .ken-burns {
+    transition: scale 7s ease-out;
+  }
+}
+
+@keyframes ym-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ym-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+}
+@keyframes ym-fade-down {
+  from {
+    opacity: 0;
+    translate: 0 -60px;
+  }
+}
+@keyframes ym-fade-left {
+  from {
+    opacity: 0;
+    translate: -70px 0;
+  }
+}
+@keyframes ym-fade-right {
+  from {
+    opacity: 0;
+    translate: 70px 0;
+  }
+}
+@keyframes ym-zoom-in {
+  from {
+    opacity: 0;
+    scale: 0.75;
+  }
+}
+@keyframes ym-bounce-left {
+  0% {
+    opacity: 0;
+    translate: -160px 0;
+  }
+  60% {
+    opacity: 1;
+    translate: 22px 0;
+  }
+  75% {
+    translate: -9px 0;
+  }
+  90% {
+    translate: 4px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
 /* Long-form content (static pages). Elements inside .not-prose keep their own styles. */
 @layer components {
   .prose-ym {

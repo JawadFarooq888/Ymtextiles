@@ -29,7 +29,7 @@ export async function SiteFooter() {
     { label: "Home", href: "/" },
     { label: "All products", href: "/collections/all" },
     settings.menuShowNewIn && { label: "New In", href: "/collections/new-in" },
-    { label: "Best Sellers", href: "/collections/best-sellers" },
+    settings.menuShowBestSellers && { label: "Best Sellers", href: "/collections/best-sellers" },
     settings.menuShowSale && { label: "Sale", href: "/collections/sale" },
     ...mainLinks,
     ...helpPageLinks(pages),
@@ -39,7 +39,10 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-20 bg-[linear-gradient(to_bottom,transparent_4rem,var(--brand-mist)_4rem)] px-4 pb-6">
-      <div className="mx-auto grid max-w-7xl divide-y rounded-xl bg-white shadow-[0_10px_40px_rgb(15_23_42/0.1)] lg:grid-cols-[1.2fr_1.2fr_1.6fr] lg:divide-x lg:divide-y-0">
+      <div
+        data-animate="up"
+        className="mx-auto grid max-w-7xl divide-y rounded-xl bg-white shadow-[0_10px_40px_rgb(15_23_42/0.1)] lg:grid-cols-[1.2fr_1.2fr_1.6fr] lg:divide-x lg:divide-y-0"
+      >
         <div className="p-6 md:p-10">
           <h2 className={HEADING}>Get in touch</h2>
           <ul className="grid gap-1 text-brand-ink">

@@ -18,25 +18,16 @@ export const SYSTEM_PAGES: DefaultPage[] = [
   {
     slug: "size-guide",
     title: "Size Guide",
-    metaDescription:
-      "How to find your jeans size: waist, length and fit, in inches and centimetres.",
+    metaDescription: "How to measure yourself and choose a clothing size.",
     sortOrder: 1,
-    body: `Our jeans are sized by **waist** and **length** in inches, for example **W32 L30**. If you are between sizes or unsure, message us on WhatsApp and we will help you choose.
+    body: `Adult clothing is listed in sizes **S to XXL** and children's clothing by **age**. Sizes differ between styles, so if you are between sizes or unsure, message us on WhatsApp and we will help you choose.
 
 ## How to measure
 
-- **Waist:** measure around your natural waist, where you usually wear your jeans. Keep the tape snug but not tight.
-- **Length (inside leg):** measure from the top of your inner thigh down to where you want the hem, ideally with shoes off.
-- **Hip:** around the fullest part of your hips.
-- **Easiest way:** lay a pair of jeans that fits you well flat, and measure across the waistband (double it) and along the inside leg seam.
-
-## Fits
-
-- **Skinny / Slim:** close fit through the hip and leg.
-- **Straight / Regular:** the same width from knee to hem.
-- **Relaxed / Wide leg / Baggy:** more room through the leg.
-
-Kids jeans are sized by age. Check the chart for each age group.`,
+- **Chest:** around the fullest part, with the tape level under your arms.
+- **Waist:** around your natural waist, snug but not tight.
+- **Hips:** around the fullest part of your hips.
+- **Easiest way:** lay a garment that fits you well flat and compare its measurements.`,
   },
   {
     slug: "delivery-returns",
@@ -56,18 +47,18 @@ Faulty or incorrect items: your statutory rights under the Consumer Rights Act 2
   {
     slug: "about",
     title: "About YM Textiles",
-    metaDescription: "Jeans for men, women and kids, stocked in the UK.",
+    metaDescription: "Hoodies, jackets, tracksuits, sportswear and work wear, stocked in the UK.",
     sortOrder: 3,
-    body: `YM Textiles sells jeans for men, women and kids across the United Kingdom, in every fit from skinny to wide leg.
+    body: `YM Textiles sells hoodies, jackets, tracksuits, T-shirts, sportswear, work wear and medical wear to customers in the United Kingdom.
 
-Our story, who we are and how we choose our denim: **[TO BE REVIEWED BY OWNER]**`,
+Our story, who we are and how we choose our clothing: **[TO BE REVIEWED BY OWNER]**`,
   },
   {
     slug: "contact",
     title: "Contact Us",
     metaDescription: "Get in touch with YM Textiles on WhatsApp or by email.",
     sortOrder: 4,
-    body: `The quickest way to reach us is WhatsApp. We can help with sizing, fit, washes, orders and delivery.
+    body: `The quickest way to reach us is WhatsApp. We can help with sizing, colours, orders and delivery.
 
 Opening hours for replies: **[TO BE REVIEWED BY OWNER]**`,
   },
@@ -77,13 +68,13 @@ Opening hours for replies: **[TO BE REVIEWED BY OWNER]**`,
     metaDescription: "Answers about sizing, ordering, delivery and returns.",
     sortOrder: 5,
     body: `## How do I choose my size?
-Our jeans are sized by **waist** and **length** in inches, for example **W32 L30**. See the [size guide](/pages/size-guide) or the size chart on each product.
+Adult clothing is listed in sizes **S to XXL** and children's clothing by **age**. See the [size guide](/pages/size-guide).
 
 ## Can I order on WhatsApp?
-Yes. Choose a wash and size on a product page, then press **Order on WhatsApp**. Your order is confirmed when we reply to confirm availability and payment.
+Yes. Choose a colour and size on a product page, then press **Order on WhatsApp**. Your order is confirmed when we reply to confirm availability and payment.
 
 ## How do I pay on the website?
-Add your jeans to the basket and go to checkout. Card payments are processed by Stripe; we do not see or store your full card details.
+Add your items to the basket and go to checkout. Card payments are processed by Stripe; we do not see or store your full card details.
 
 ## What does delivery cost?
 Current delivery options and prices are on the [Delivery & Returns](/pages/delivery-returns) page.
@@ -157,11 +148,8 @@ Only used if you accept them in the cookie banner. They help us understand which
 export const SYSTEM_PAGE_SLUGS = new Set(SYSTEM_PAGES.map((p) => p.slug));
 
 export const DEFAULT_WHY_US = [
-  { title: "Every fit", text: "Skinny, slim, straight, relaxed and wide leg." },
+  { title: "Wide range", text: "Hoodies, jackets, tracksuits, sportswear and work wear." },
   { title: "Stocked in the UK", text: "Already here, so it reaches you quickly." },
-  {
-    title: "Waist and length",
-    text: "Choose your exact W and L size, with a size chart for every style.",
-  },
-  { title: "Help on WhatsApp", text: "Ask about fit, size or delivery and get a real reply." },
+  { title: "Choose your size", text: "Pick your colour and size on every product." },
+  { title: "Help on WhatsApp", text: "Ask about size, colour or delivery and get a real reply." },
 ];

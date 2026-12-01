@@ -52,26 +52,22 @@ export async function cleanupTestData(orderNumbers: string[] = []) {
 }
 
 /**
- * Pick the first in-stock wash, then the first available waist and length on a jeans
- * product page. Returns what was chosen, e.g. { wash: "Black", size: "W28 L30" }.
+ * Pick the first in-stock colour and the first available size on a product page.
+ * Returns what was chosen, e.g. { colour: "Blue", size: "S" }.
  */
-export async function chooseJeans(page: Page) {
-  const washButton = page
-    .getByRole("group", { name: /^Wash:/ })
+export async function chooseOptions(page: Page) {
+  const colourButton = page
+    .getByRole("group", { name: /^Colour:/ })
     .locator('button[aria-pressed]:not([aria-label*="sold out"])')
     .first();
-  const wash = (await washButton.getAttribute("aria-label")) ?? "";
-  if ((await washButton.getAttribute("aria-pressed")) !== "true") await washButton.click();
+  const colour = (await colourButton.getAttribute("aria-label")) ?? "";
+  if ((await colourButton.getAttribute("aria-pressed")) !== "true") await colourButton.click();
 
-  const pick = async (group: RegExp) => {
-    const button = page
-      .getByRole("group", { name: group })
-      .locator("button[aria-pressed]:not([disabled])")
-      .first();
-    if ((await button.getAttribute("aria-pressed")) !== "true") await button.click();
-    return (await button.innerText()).split("\n")[0].trim();
-  };
-  const waist = await pick(/^Waist:/);
-  const length = await pick(/^Length:/);
-  return { wash, waist, length, size: `${waist} ${length}` };
+  const sizeButton = page
+    .getByRole("group", { name: /^Size:/ })
+    .locator("button[aria-pressed]:not([disabled])")
+    .first();
+  if ((await sizeButton.getAttribute("aria-pressed")) !== "true") await sizeButton.click();
+  const size = (await sizeButton.innerText()).split("\n")[0].trim();
+  return { colour, size };
 }

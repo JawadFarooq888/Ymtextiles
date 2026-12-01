@@ -117,7 +117,7 @@ function FilterPanel({ filters, facets }: { filters: Filters; facets: FacetOptio
       />
 
       {facets.colours.length ? (
-        <FilterGroup title="Wash / colour">
+        <FilterGroup title="Colour">
           {facets.colours.map((c) => {
             const on = filters.colours.includes(c.id);
             return (

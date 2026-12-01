@@ -12,7 +12,10 @@ export function PageBanner({
   image?: string | null;
 }) {
   return (
-    <div className="relative flex min-h-44 items-center justify-center overflow-hidden rounded-2xl bg-[linear-gradient(110deg,#055cb4,#0b1b33_70%)] px-6 py-10 text-center md:min-h-60">
+    <div
+      data-animate="fade"
+      className="anim-load relative flex min-h-44 items-center justify-center overflow-hidden rounded-2xl bg-[linear-gradient(110deg,#055cb4,#0b1b33_70%)] px-6 py-10 text-center md:min-h-60"
+    >
       {image ? (
         <>
           <Image
@@ -26,7 +29,7 @@ export function PageBanner({
           <div className="absolute inset-0 bg-brand-navy/70" />
         </>
       ) : null}
-      <div className="relative">
+      <div className="anim-load relative" data-animate="up">
         {eyebrow ? <p className="mb-2 text-white">{eyebrow}</p> : null}
         <h1 className="font-serif text-4xl text-white md:text-5xl">{title}</h1>
       </div>

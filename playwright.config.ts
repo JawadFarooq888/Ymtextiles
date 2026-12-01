@@ -21,6 +21,7 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL,
+    contextOptions: { reducedMotion: "reduce" },
     // Cookie choice already made, so the banner does not cover buttons (it has its own test).
     storageState: {
       cookies: [],

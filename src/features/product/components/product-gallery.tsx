@@ -43,7 +43,7 @@ export function ProductGallery({
 
   if (!shown.length) {
     return (
-      <div className="aspect-[3/4] overflow-hidden rounded-2xl">
+      <div className="aspect-square overflow-hidden rounded-2xl">
         <ImagePlaceholder label={productName} />
       </div>
     );
@@ -56,7 +56,7 @@ export function ProductGallery({
   };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 self-start">
+    <div data-animate="left" className="anim-load grid grid-cols-[minmax(0,1fr)] gap-3 self-start">
       <div className="relative rounded-xl bg-white p-2 shadow-sm md:p-4">
         <div
           ref={trackRef}
@@ -75,7 +75,7 @@ export function ProductGallery({
                 setZoomOpen(true);
               }}
               aria-label={`Zoom photo ${i + 1}`}
-              className="relative aspect-[3/4] w-full shrink-0 cursor-zoom-in snap-start bg-secondary"
+              className="group relative aspect-square w-full shrink-0 cursor-zoom-in snap-start overflow-hidden bg-white"
             >
               <Image
                 src={cloudinaryUrl(img.url, 1000)}
@@ -83,7 +83,7 @@ export function ProductGallery({
                 fill
                 priority={i === 0}
                 sizes="(min-width: 1024px) 45vw, (min-width: 768px) 50vw, 100vw"
-                className="object-cover"
+                className="object-contain transition duration-500 group-hover:scale-110"
               />
             </button>
           ))}
@@ -130,7 +130,7 @@ export function ProductGallery({
                   alt=""
                   fill
                   sizes="80px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </button>
             </li>

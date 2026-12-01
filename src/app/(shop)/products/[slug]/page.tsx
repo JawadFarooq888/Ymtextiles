@@ -182,7 +182,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         lowStockThreshold={settings.lowStockThreshold}
         header={
           <>
-            <p className="eyebrow">{eyebrow}</p>
+            <p className="eyebrow">{eyebrow || product.category.name}</p>
             <h1 className="mt-2 text-3xl leading-tight font-bold md:text-4xl">{product.name}</h1>
           </>
         }

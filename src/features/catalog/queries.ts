@@ -61,7 +61,7 @@ export const getCatalogIndex = unstable_cache(
     };
   },
   // Bump when CatalogIndex changes shape (Vercel keeps cached entries across deploys).
-  ["catalog-index", "v2"],
+  ["catalog-index", "v3"],
   { tags: [TAGS.catalog, TAGS.attributes, TAGS.categories] },
 );
 
@@ -82,7 +82,7 @@ export const getCategoryTree = unstable_cache(
     }
     return roots;
   },
-  ["category-tree"],
+  ["category-tree", "v2"],
   { tags: [TAGS.categories] },
 );
 
@@ -101,7 +101,7 @@ export const getActiveBanners = unstable_cache(
         placement: true,
       },
     }),
-  ["active-banners"],
+  ["active-banners", "v2"],
   { tags: [TAGS.banners] },
 );
 
@@ -154,7 +154,7 @@ export function getProductBySlug(slug: string) {
       });
       return product;
     },
-    ["product-by-slug", "v2", slug],
+    ["product-by-slug", "v3", slug],
     { tags: [TAGS.catalog, TAGS.product(slug)] },
   )();
 }

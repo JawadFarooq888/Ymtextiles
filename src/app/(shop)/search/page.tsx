@@ -35,7 +35,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           type="search"
           defaultValue={q}
           autoFocus={!q}
-          placeholder="Try skinny, black, high rise..."
+          placeholder="Try hoodie, jacket, black..."
           className="h-12 min-w-0 flex-1 rounded-lg border border-input bg-white px-5 text-base"
         />
         <button
@@ -59,8 +59,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             <ProductGrid products={results} priorityCount={4} />
           ) : (
             <p className="rounded-2xl bg-secondary p-8 text-center">
-              Nothing found. Try another word, such as a fit (slim, straight), a wash (black, light
-              blue) or a rise.
+              Nothing found. Try another word, such as a product (hoodie, jacket, scrubs) or a
+              colour (black, navy).
             </p>
           )}
         </section>

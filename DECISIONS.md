@@ -163,3 +163,14 @@ The owner asked for the shop to look and flow like vastersports.com, keeping the
 - **Accessibility:** unlike the reference, text on cyan buttons is navy (white on that cyan fails WCAG contrast).
 - **Fonts:** Philosopher (headings), Times-style serif (storefront text), Mulish (forms, admin).
 - No database changes.
+
+## Clothing catalogue and animations (2026-12-01)
+
+The owner supplied 73 photos (hoodies, tracksuits, jackets, tops, sportswear, work and medical wear) and asked for them to replace the jeans pictures, plus animations like the reference site.
+
+- **Catalogue:** 35 products in 10 categories from 68 photos, imported with `scripts/import-catalogue.ts`. Jeans products, categories and hero banners are hidden, not deleted. The script writes a backup to `backups/` (not committed) and `--restore <file>` switches back.
+- **SAMPLE values:** every product name starts with "Sample"; prices, sizes (S to XXL, kids by age) and stock (10 per size and colour) are invented placeholders the owner chose to publish. **They must be replaced before taking real orders.**
+- **Photos left out (owner's choice):** numbers 6, 54, 62, 63 and 71 (other companies' logos or characters). Some included photos still show small maker labels, three-stripe tracksuits or branded shoes; the owner should confirm the right to use them.
+- **Menu:** Best Sellers and Sale are switched off in Settings (nothing real to show). The home page shows "Featured products" instead.
+- **Pages:** unedited Size Guide, About and Contact text was rewritten. Size charts are listed only when a visible product uses them. `prisma/seed.ts` still contains the old jeans sample data.
+- **Animations:** scroll entrances (fade, slide, zoom, bounce), hero slow zoom with staggered text and 5 second slides, product slider, hover lift, image zoom and button shrink. All are disabled for visitors who prefer reduced motion; moving sliders have pause buttons.

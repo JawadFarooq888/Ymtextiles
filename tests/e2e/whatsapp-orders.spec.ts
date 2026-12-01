@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
-import { chooseJeans, cleanupTestData, loginAsAdmin } from "./helpers";
+import { chooseOptions, cleanupTestData, loginAsAdmin } from "./helpers";
 
 // Orders created here are deleted afterwards, even if a test fails.
 const createdOrders: string[] = [];
@@ -29,7 +29,7 @@ test("product page: WhatsApp order needs a selection, creates an order and opens
   context,
 }) => {
   await stubWhatsApp(context);
-  await page.goto("/products/sample-mens-slim-jeans");
+  await page.goto("/products/sample-pullover-hoodie");
 
   // Clicking before choosing explains what is missing and opens nothing.
   // (The button is aria-disabled, which Playwright treats as not clickable; real users can still click it.)
@@ -38,7 +38,7 @@ test("product page: WhatsApp order needs a selection, creates an order and opens
     page.getByRole("alert").filter({ hasText: "Please select a size and colour" }),
   ).toBeVisible();
 
-  const { wash, size } = await chooseJeans(page);
+  const { colour, size } = await chooseOptions(page);
   await page.getByRole("button", { name: "Increase quantity" }).click();
 
   const popupPromise = page.waitForEvent("popup");
@@ -50,13 +50,13 @@ test("product page: WhatsApp order needs a selection, creates an order and opens
   expect(url).toMatch(/^https:\/\/wa\.me\/\d{10,15}\?text=/);
   const message = decodeMessage(url);
   expect(message).toMatch(/^Hi YM Textiles, I would like to order:\n\nOrder ref: YM-\d+\n/);
-  expect(message).toContain("Product: Sample Men's Slim Jeans");
+  expect(message).toContain("Product: Sample Pullover Hoodie");
   expect(message).toContain(`Size: ${size}`);
-  expect(message).toContain(`Colour: ${wash}`);
+  expect(message).toContain(`Colour: ${colour}`);
   expect(message).toContain("Quantity: 2");
-  expect(message).toContain("Price: £39.99 each");
-  expect(message).toContain("Total: £79.98");
-  expect(message).toContain("/products/sample-mens-slim-jeans");
+  expect(message).toContain("Price: £24.99 each");
+  expect(message).toContain("Total: £49.98");
+  expect(message).toContain("/products/sample-pullover-hoodie");
   expect(message.endsWith("Please confirm availability and delivery.")).toBe(true);
 
   const orderNumber = message.match(/Order ref: (YM-\d+)/)![1];
@@ -87,16 +87,16 @@ test("basket: add two items, validate details, order the whole basket on WhatsAp
 }) => {
   await stubWhatsApp(context);
 
-  // Item 1: men's slim, £39.99
-  await page.goto("/products/sample-mens-slim-jeans");
-  await chooseJeans(page);
+  // Item 1: pullover hoodie, £24.99
+  await page.goto("/products/sample-pullover-hoodie");
+  await chooseOptions(page);
   await page.getByRole("button", { name: "Add to basket" }).click();
   await expect(page.getByRole("dialog").getByText("Your basket")).toBeVisible();
   await page.keyboard.press("Escape");
 
-  // Item 2: women's straight leg, on sale at £32.99
-  await page.goto("/products/sample-womens-straight-leg-jeans");
-  await chooseJeans(page);
+  // Item 2: denim trucker jacket, £44.99
+  await page.goto("/products/sample-denim-trucker-jacket");
+  await chooseOptions(page);
   await page.getByRole("button", { name: "Add to basket" }).click();
   await expect(page.getByRole("dialog").getByText("2 items")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -104,13 +104,13 @@ test("basket: add two items, validate details, order the whole basket on WhatsAp
 
   await page.goto("/basket");
   await expect(page.getByRole("heading", { name: "Your basket", level: 1 })).toBeVisible();
-  await expect(page.getByText("Sample Men's Slim Jeans")).toBeVisible();
-  await expect(page.getByText("Sample Women's Straight Leg Jeans")).toBeVisible();
-  // £39.99 + £32.99 = £72.98, under the £75 free delivery threshold, so £3.99 delivery
+  await expect(page.getByText("Sample Pullover Hoodie")).toBeVisible();
+  await expect(page.getByText("Sample Denim Trucker Jacket")).toBeVisible();
+  // £24.99 + £44.99 = £69.98, under the £75 free delivery threshold, so £3.99 delivery
   const summary = page.getByLabel("Order summary");
-  await expect(summary.getByText("£72.98")).toBeVisible();
+  await expect(summary.getByText("£69.98")).toBeVisible();
   await expect(summary.getByText("£3.99")).toBeVisible();
-  await expect(summary.getByText("£76.97")).toBeVisible();
+  await expect(summary.getByText("£73.97")).toBeVisible();
 
   await page.getByRole("button", { name: "Order whole basket on WhatsApp" }).click();
   const dialog = page.getByRole("dialog");
@@ -132,9 +132,9 @@ test("basket: add two items, validate details, order the whole basket on WhatsAp
   expect(message).toContain("Postcode: SW1A 1AA");
   expect(message).toContain("1. Sample ");
   expect(message).toContain("2. Sample ");
-  expect(message).toContain("Subtotal: £72.98");
+  expect(message).toContain("Subtotal: £69.98");
   expect(message).toContain("Delivery: £3.99");
-  expect(message).toContain("Total: £76.97");
+  expect(message).toContain("Total: £73.97");
   expect(message).toContain("Note: Automated test order");
 
   // Basket is emptied after ordering
@@ -147,9 +147,9 @@ test("basket: add two items, validate details, order the whole basket on WhatsAp
 });
 
 test("floating WhatsApp button pre-fills the product on product pages", async ({ page }) => {
-  await page.goto("/products/sample-mens-straight-jeans");
+  await page.goto("/products/sample-camo-hoodie");
   const link = page.getByRole("link", { name: "Chat with us on WhatsApp" });
-  await expect(link).toHaveAttribute("href", /Sample%20Men's%20Straight%20Jeans/);
+  await expect(link).toHaveAttribute("href", /Sample%20Camo%20Hoodie/);
   await page.goto("/");
   await expect(link).toHaveAttribute("href", /I%20have%20a%20question\.$/);
 });

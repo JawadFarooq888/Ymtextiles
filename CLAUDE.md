@@ -1,6 +1,6 @@
 # YM Textiles
 
-Online shop for **jeans** (men, women, kids, unisex), UK, GBP. Sizes are waist + length (W32 L30).
+Online **clothing** shop (hoodies, tracksuits, jackets, tops, sportswear, work and medical wear), UK, GBP. Sizes are S to XXL, kids by age. (Jeans waist + length sizing is still supported.)
 
 **Warning:** `.env` points at the LIVE production database. Never pass it as a Prisma shadow database or run reset commands. Migrations must be additive; generate SQL with `prisma migrate diff --from-url "$DIRECT_URL" --to-schema-datamodel prisma/schema.prisma --script`.
 

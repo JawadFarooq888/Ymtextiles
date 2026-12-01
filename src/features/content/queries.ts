@@ -7,10 +7,11 @@ import { SYSTEM_PAGES } from "@/features/content/defaults";
 export const getSizeChartsForGuide = unstable_cache(
   async () =>
     db.sizeChart.findMany({
+      where: { products: { some: { isActive: true } } },
       orderBy: { name: "asc" },
       select: { id: true, name: true, columns: true, rows: true, notes: true },
     }),
-  ["size-charts-guide", "v2"],
+  ["size-charts-guide", "v3"],
   { tags: [TAGS.catalog] },
 );
 
@@ -40,7 +41,7 @@ export function getPage(slug: string): Promise<PublicPage | null> {
           }
         : null;
     },
-    ["page", slug],
+    ["page", "v2", slug],
     { tags: [TAGS.pages] },
   )();
 }
@@ -55,6 +56,6 @@ export const getPageLinks = unstable_cache(
     });
     return rows.length ? rows : SYSTEM_PAGES.map((p) => ({ slug: p.slug, title: p.title }));
   },
-  ["page-links"],
+  ["page-links", "v2"],
   { tags: [TAGS.pages] },
 );
