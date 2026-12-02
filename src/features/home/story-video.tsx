@@ -42,36 +42,41 @@ export function StoryVideo({ src, poster, title }: { src: string; poster: string
   }
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl bg-brand-navy shadow-lg">
-      <video
-        ref={ref}
-        muted
-        loop
-        playsInline
-        disablePictureInPicture
-        preload="metadata"
-        poster={poster ? cloudinaryUrl(poster, 1600) : undefined}
-        aria-label={title}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        className="size-full object-cover"
-      >
-        {/* The optimised copy first; the original file if Cloudinary cannot make one. */}
-        <source src={cloudinaryVideoUrl(src)} />
-        <source src={src} />
-      </video>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={playing ? "Pause video" : "Play video"}
-        className="absolute right-4 bottom-4 flex size-12 items-center justify-center rounded-full bg-brand-navy/80 text-white backdrop-blur transition hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        {playing ? (
-          <PauseIcon className="size-5" aria-hidden />
-        ) : (
-          <PlayIcon className="size-5" aria-hidden />
-        )}
-      </button>
+    <div>
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-brand-navy shadow-lg">
+        <video
+          ref={ref}
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          preload="metadata"
+          poster={poster ? cloudinaryUrl(poster, 1600) : undefined}
+          aria-label={title}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          className="size-full object-cover"
+        >
+          {/* The optimised copy first; the original file if Cloudinary cannot make one. */}
+          <source src={cloudinaryVideoUrl(src)} />
+          <source src={src} />
+        </video>
+      </div>
+      {/* Under the picture, so it never covers the words inside the video. */}
+      <div className="mt-3 flex justify-end">
+        <button
+          type="button"
+          onClick={toggle}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-brand-ink transition hover:bg-brand-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {playing ? (
+            <PauseIcon className="size-4" aria-hidden />
+          ) : (
+            <PlayIcon className="size-4" aria-hidden />
+          )}
+          {playing ? "Pause video" : "Play video"}
+        </button>
+      </div>
     </div>
   );
 }

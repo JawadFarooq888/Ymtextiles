@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductGrid } from "@/features/catalog/components/product-card";
 import { getActiveBanners, getCatalogIndex, getCategoryTree } from "@/features/catalog/queries";
@@ -23,6 +24,9 @@ import { animate } from "@/features/motion/animate";
 import { buildWhatsAppUrl } from "@/features/whatsapp/url";
 import { getSettings } from "@/lib/settings";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
+
+// Title and description come from Settings (root layout); the home page only adds its canonical address.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const [banners, index, tree, settings, content, faqPage] = await Promise.all([
