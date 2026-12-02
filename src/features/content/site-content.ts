@@ -29,12 +29,13 @@ interface Base {
 type TextField = Base & { type: "text" | "textarea"; default: string; optional: boolean };
 type LinkField = Base & { type: "link"; default: string; optional: boolean };
 type ImageField = Base & { type: "image"; default: string };
+type VideoField = Base & { type: "video"; default: string };
 type ToggleField = Base & { type: "toggle"; default: boolean };
 type LinksField = Base & { type: "links"; default: NavItem[] };
 type CardsField = Base & { type: "cards"; default: CardItem[] };
 
 export type ContentField =
-  TextField | LinkField | ImageField | ToggleField | LinksField | CardsField;
+  TextField | LinkField | ImageField | VideoField | ToggleField | LinksField | CardsField;
 
 export interface ContentGroup {
   title: string;
@@ -64,6 +65,12 @@ const link = (label: string, value: string, o: Options = {}): LinkField => ({
 });
 const image = (label: string, hint: string, value = ""): ImageField => ({
   type: "image",
+  label,
+  hint,
+  default: value,
+});
+const video = (label: string, hint: string, value = ""): VideoField => ({
+  type: "video",
   label,
   hint,
   default: value,
@@ -140,6 +147,30 @@ export const CONTENT_GROUPS = {
       button: text("Button", "Discover more", { optional: true, hint: EMPTY_HIDES }),
       buttonLink: link("Button link", "/pages/about"),
       image: image("Picture", AUTO_IMAGE),
+    },
+  },
+  homeVideo: {
+    title: "Home: company video",
+    description: "A video that plays by itself without sound and repeats. Visitors can pause it.",
+    fields: {
+      show: toggle("Show the video"),
+      eyebrow: text("Small heading", "Our story", { optional: true }),
+      heading: text("Heading", "From fabric to your door"),
+      text: area(
+        "Text",
+        "From the cotton field to your door: how clothing is made, stored, shipped and delivered.",
+        { optional: true },
+      ),
+      video: video(
+        "Video",
+        "MP4 or WebM, up to 60 MB. It plays without sound and repeats. Remove it to hide the section.",
+        "https://res.cloudinary.com/v8zxnaci/video/upload/v1796155628/ym-textiles/video/ym-textiles-story.mp4",
+      ),
+      poster: image(
+        "Picture shown before the video plays",
+        "Leave empty to show the first frame.",
+        "https://res.cloudinary.com/v8zxnaci/image/upload/v1796155630/ym-textiles/video/ym-textiles-story-poster.jpg",
+      ),
     },
   },
   homeCategories: {
@@ -566,6 +597,16 @@ export function fieldSchema(field: ContentField): z.ZodType<ContentValue> {
         .trim()
         .max(500)
         .refine((v) => v === "" || v.startsWith("https://res.cloudinary.com/"), "Upload a picture");
+    case "video":
+      // Videos are uploaded to Cloudinary, the only host the shop allows.
+      return z
+        .string()
+        .trim()
+        .max(500)
+        .refine(
+          (v) => v === "" || /^https:\/\/res\.cloudinary\.com\/[^/]+\/video\/upload\//.test(v),
+          "Upload a video",
+        );
     case "links":
       return z.array(z.object({ label: shortText(40), href })).max(12, "12 links at most");
     case "cards":

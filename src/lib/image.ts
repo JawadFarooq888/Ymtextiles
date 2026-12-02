@@ -10,3 +10,10 @@ export function cloudinaryUrl(url: string, width?: number): string {
     .join(",");
   return url.replace(marker, `${marker}${transforms}/`);
 }
+
+/** Cloudinary video address with automatic format and quality. Other addresses are returned unchanged. */
+export function cloudinaryVideoUrl(url: string): string {
+  const marker = "/video/upload/";
+  if (!url.includes("res.cloudinary.com") || !url.includes(marker)) return url;
+  return url.replace(marker, `${marker}f_auto,q_auto/`);
+}

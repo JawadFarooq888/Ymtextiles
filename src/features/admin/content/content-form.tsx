@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, errorProps } from "@/features/admin/components/field";
 import { ImageUploadField } from "@/features/admin/components/image-upload-field";
+import { VideoUploadField } from "@/features/admin/components/video-upload-field";
 import { saveContentAction } from "@/features/admin/content/actions";
 import {
   CONTENT_GROUPS,
@@ -115,7 +116,13 @@ export function ContentForm({ groupId, initial }: { groupId: GroupId; initial: V
           return (
             <div key={key} className="grid gap-1">
               <Field label={field.label} htmlFor={id} error={error} hint={field.hint}>
-                {field.type === "image" ? (
+                {field.type === "video" ? (
+                  <VideoUploadField
+                    id={id}
+                    value={value as string}
+                    onChange={(url) => set(key, url)}
+                  />
+                ) : field.type === "image" ? (
                   <ImageUploadField
                     id={id}
                     folder="content"

@@ -46,6 +46,21 @@ describe("website content", () => {
     expect(schema.safeParse("https://example.com/a.png").success).toBe(false);
   });
 
+  it("only allows uploaded videos", () => {
+    const schema = fieldSchema(CONTENT_GROUPS.homeVideo.fields.video);
+    expect(schema.safeParse("").success).toBe(true);
+    expect(schema.safeParse("https://res.cloudinary.com/x/video/upload/v1/a.mp4").success).toBe(
+      true,
+    );
+    for (const bad of [
+      "https://res.cloudinary.com/x/image/upload/a.jpg",
+      "https://example.com/a.mp4",
+      "javascript:alert(1)",
+    ]) {
+      expect(schema.safeParse(bad).success, bad).toBe(false);
+    }
+  });
+
   it("requires words for required fields", () => {
     expect(fieldSchema(CONTENT_GROUPS.product.fields.addToBasket).safeParse("  ").success).toBe(
       false,

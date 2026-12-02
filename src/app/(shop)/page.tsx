@@ -16,6 +16,7 @@ import {
   WhyUs,
 } from "@/features/home/sections";
 import { Showcase } from "@/features/home/showcase";
+import { StoryVideo } from "@/features/home/story-video";
 import { HeroCarousel } from "@/features/layout/hero-carousel";
 import { onlyVisible } from "@/features/layout/links";
 import { animate } from "@/features/motion/animate";
@@ -32,7 +33,7 @@ export default async function HomePage() {
     getSiteContent(),
     getPage("faqs"),
   ]);
-  const { homeIntro, homeCategories, homeWhy, homeProducts, homeBottom } = content;
+  const { homeIntro, homeVideo, homeCategories, homeWhy, homeProducts, homeBottom } = content;
 
   const hero = banners.filter((b) => b.placement === "HERO");
   const bannerImages = hero.flatMap((b) => (b.image ? [b.image] : []));
@@ -92,6 +93,23 @@ export default async function HomePage() {
           image={homeIntro.image || (categoryImages[1] ?? picture(1))}
           highlight={points[1]}
         />
+      ) : null}
+
+      {homeVideo.show && homeVideo.video ? (
+        <section
+          {...animate("up")}
+          className="mx-auto max-w-6xl px-4 pt-20"
+          aria-labelledby="story"
+        >
+          <div className="mb-8 text-center">
+            {homeVideo.eyebrow ? <p className="eyebrow">{homeVideo.eyebrow}</p> : null}
+            <h2 id="story" className="text-3xl md:text-4xl">
+              {homeVideo.heading}
+            </h2>
+            {homeVideo.text ? <p className="mx-auto mt-3 max-w-2xl">{homeVideo.text}</p> : null}
+          </div>
+          <StoryVideo src={homeVideo.video} poster={homeVideo.poster} title={homeVideo.heading} />
+        </section>
       ) : null}
 
       {homeCategories.showTiles ? (
